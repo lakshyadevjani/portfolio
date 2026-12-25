@@ -17,10 +17,11 @@ export default function Home() {
 
         <p>
           Welcome to my portfolio. I&apos;m <strong>{siteConfig.name}</strong>, a
-          final-year B.Tech Computer Science Engineering student at NIIT University
-          graduating in <strong>August 2027</strong>, currently looking for a
-          final-semester internship where I can build secure, reliable, and
-          AI-assisted software.
+          B.Tech Computer Science Engineering student at NIIT University
+          graduating in <strong>August 2027</strong>. I focus on building secure,
+          AI-assisted software across cybersecurity, cloud infrastructure, and
+          full-stack engineering — and I&apos;m open to internships, research, and
+          collaborative projects.
         </p>
 
         <p>
@@ -41,8 +42,8 @@ export default function Home() {
             <div className="home-highlight-value">Cyber • AI • Full-Stack</div>
           </div>
           <div className="home-highlight-cell">
-            <div className="home-highlight-label">Availability</div>
-            <div className="home-highlight-value">Final-Sem Internship</div>
+            <div className="home-highlight-label">Goal</div>
+            <div className="home-highlight-value">Secure, AI-Driven Systems</div>
           </div>
         </div>
 

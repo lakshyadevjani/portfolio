@@ -10,9 +10,9 @@ export const siteConfig = {
   avatarImage: '/images/me.jpg',
   location: 'Neemrana / Ajmer, India',
   status: 'Final-year B.Tech CSE (Graduating Aug 2027)',
-  seeking: 'Open to final-semester internships',
+  seeking: 'Cybersecurity • AI • Full-Stack',
   sidebarBio:
-    "Hi, I'm Lakshya. I'm a B.Tech CSE student at NIIT University graduating in August 2027, currently seeking a final-semester internship across cybersecurity, AI, and full-stack development. I build security monitoring prototypes, AI-assisted platforms, cryptographic web apps, and IoT dashboards.",
+    "Hi, I'm Lakshya. I'm a B.Tech CSE student at NIIT University graduating in August 2027, focused on building secure, AI-assisted systems across cybersecurity, cloud, and full-stack development — and open to internships and collaborations.",
   copyright: '© LAKSHYA DEVJANI',
   navLinks: [
     { label: 'About', path: '/about' },

@@ -114,8 +114,10 @@ li {
 #header .index-link {
   font-size: 0.72em;
   font-weight: 800;
-  height: inherit;
-  line-height: inherit;
+  height: 100%;
+  line-height: 1;
+  display: flex;
+  align-items: center;
   padding: 0 1.8em;
   margin: 0;
   white-space: nowrap;
@@ -134,8 +136,9 @@ li {
 #header .links {
   flex: 1;
   border-left: 1px solid var(--border);
-  height: inherit;
-  line-height: inherit;
+  height: 100%;
+  display: flex;
+  align-items: center;
   margin-left: 0.5em;
   padding-left: 1.25em;
   overflow: hidden;
@@ -144,12 +147,15 @@ li {
 #header .links ul {
   display: flex;
   align-items: center;
+  height: 100%;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 #header .links ul li {
+  display: flex;
+  align-items: center;
   border-left: 1px solid var(--border);
   line-height: 1;
   margin: 0 0 0 1.15em;
@@ -940,16 +946,6 @@ li {
   padding: 0.25em 0.55em;
 }
 
-.project-repo-link {
-  font-family: var(--font-heading);
-  font-size: 0.66em;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
 /* Stats Tables */
 .stats-section {
   margin-bottom: 2.5em;
@@ -1088,7 +1084,7 @@ li {
   }
 
   #wrapper {
-    padding: 4.5em 0 2.5em;
+    padding: 5em 0 2.5em;
   }
 
   .post {
@@ -1125,7 +1121,7 @@ li {
   }
 
   #wrapper {
-    padding: 3.75em 0 2em;
+    padding: 4.25em 0 2em;
   }
 
   .post {

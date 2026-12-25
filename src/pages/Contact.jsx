@@ -41,14 +41,14 @@ export default function Contact() {
             <h2>
               <Link to="/contact">Contact</Link>
             </h2>
-            <p>Open to final-semester internship opportunities &amp; collaborations</p>
+            <p>Let&apos;s connect on security, AI, engineering &amp; opportunities</p>
           </div>
         </header>
 
         <div className="email-at">
           <p>
-            Feel free to get in touch regarding cybersecurity, AI, cloud, or
-            full-stack internship roles. You can email me at:
+            Feel free to get in touch regarding collaborations, security research,
+            projects, or internship opportunities. You can email me at:
           </p>
           <div className="email-greeting">
             <a href={`mailto:${siteConfig.email}`}>

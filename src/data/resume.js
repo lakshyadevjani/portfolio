@@ -9,7 +9,7 @@ export const education = [
     degree: 'Higher Secondary Education',
     school: 'St. Anselm Sr. Sec. School, Ajmer, IN',
     year: 'Graduated 2022',
-    link: null,
+    link: 'https://www.stanselmsajmer.com',
   },
 ];
 

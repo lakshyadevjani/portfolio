@@ -70,14 +70,6 @@ export default function Projects() {
                         </span>
                       ))}
                     </div>
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="project-repo-link"
-                    >
-                      View on GitHub →
-                    </a>
                   </div>
                 </div>
               </div>

@@ -53,7 +53,7 @@ export default function Stats() {
   const personalStats = [
     { label: 'Degree & University', value: 'B.Tech CSE, NIIT University' },
     { label: 'Expected Graduation', value: 'August 2027' },
-    { label: 'Current Goal', value: 'Final-Semester Internship' },
+    { label: 'Current Goal', value: 'AppSec, AI Security & Cloud Engineering' },
     { label: 'Featured Projects', value: String(projects.length) },
     { label: 'Active GitHub Repositories', value: String(ghRepos.length) },
     { label: 'Technical Skills Tracked', value: String(skills.length) },
