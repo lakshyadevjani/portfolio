@@ -56,6 +56,14 @@ export function askJessy(question) {
     if(target && target.id!=='jessy')return {text:'Opening '+target.name+'.',open:target.id};
     if(q.includes('siem'))return {text:'Opening the simulated Security Centre.',open:'soc'};
   }
+  const project = /vulnscan|dependency vulnerab|dependency scanner/.test(q)
+    ? projects.find(p=>p.id==='vulnscan-dependency-scanner')
+    : /spam|spam-detector/.test(q)
+      ? projects.find(p=>p.id==='ai-spam-detection')
+      : /lakshyaos/.test(q)
+        ? projects.find(p=>p.id==='lakshyaos-portfolio')
+        : null;
+  if (project) return {text:project.desc+(project.sourceNote?' '+project.sourceNote:'')+(project.attribution?' Source credit: '+project.attribution.label+'.':''),open:'projects',project:project.id};
   if (/siem|monitoring|scapy/.test(q))return {text:projects[0].desc,open:'soc'};
   if (/jessy|assistant|n8n/.test(q))return {text:projects[1].desc,open:'projects'};
   if (/rsa|encrypt|cryptograph/.test(q))return {text:projects[2].desc,open:'projects'};

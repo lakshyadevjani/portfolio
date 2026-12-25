@@ -33,3 +33,16 @@ test('CTF challenges contain a valid answer and explanation',()=>{
  assert.ok(challenges.every(c=>c.options[c.answer] && c.explanation));
  assert.equal(new Set(challenges.map(c=>c.id)).size,challenges.length);
 });
+test('new projects are available throughout the portfolio without exposing the private repo',()=>{
+  const ids=['vulnscan-dependency-scanner','ai-spam-detection','lakshyaos-portfolio'];
+  assert.equal(projects.length,10);
+  for(const id of ids) assert.ok(projects.some(p=>p.id===id));
+  assert.ok(projects.find(p=>p.id===ids[0]).link===null);
+  assert.ok(projects.find(p=>p.id===ids[1]).attribution.url.includes('adamspd'));
+  assert.match(terminalCommand('projects').text,/VulnScan/);
+  assert.match(terminalCommand('projects').text,/AI-Powered Spam Detection/);
+  assert.match(terminalCommand('projects').text,/LakshyaOS/);
+  assert.equal(askJessy('What is VulnScan?').project,ids[0]);
+  assert.equal(askJessy('Explain the spam project').project,ids[1]);
+  assert.equal(askJessy('What is LakshyaOS?').project,ids[2]);
+});

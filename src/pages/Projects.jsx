@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
+import ProjectPreview from '../components/ProjectPreview';
 import { projectCategories, projects } from '../data/projects';
 
 export default function Projects() {
@@ -38,12 +39,12 @@ export default function Projects() {
 
         <div className="project-list">
           {visibleProjects.map((project) => (
-            <article className="mini-post" key={project.id}>
+            <article className={'mini-post' + (project.preview ? ' project-custom' : '')} key={project.id}>
               <header>
                 <h3>
-                  <a href={project.link} target="_blank" rel="noreferrer">
-                    {project.title}
-                  </a>
+                  {project.link ? (
+                    <a href={project.link} target="_blank" rel="noreferrer">{project.title}</a>
+                  ) : project.title}
                 </h3>
                 <div className="project-meta">
                   <span className="project-badge">{project.category}</span>
@@ -52,16 +53,15 @@ export default function Projects() {
               </header>
 
               <div className="project-media-wrap">
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="project-image-link"
-                >
-                  <img src={project.image} alt={`${project.title} preview`} />
-                </a>
+                {project.link ? (
+                  <a href={project.link} target="_blank" rel="noreferrer" className="project-image-link">
+                    <ProjectPreview project={project} />
+                  </a>
+                ) : <ProjectPreview project={project} />}
                 <div className="project-description">
                   <p>{project.desc}</p>
+                  {project.sourceNote && <p className="project-source-note">{project.sourceNote}</p>}
+                  {project.attribution && <p className="project-source-note">Source credit: <a href={project.attribution.url} target="_blank" rel="noreferrer">{project.attribution.label}</a></p>}
                   <div className="project-tags-row">
                     <div className="project-tags">
                       {project.tech.map((t) => (

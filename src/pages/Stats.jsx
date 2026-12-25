@@ -12,6 +12,8 @@ const fallbackRepos = [
   { name: 'digital-twin-water-pipeline-monitoring', html_url: 'https://github.com/lakshyadevjani/digital-twin-water-pipeline-monitoring', language: 'HTML' },
   { name: 'iot-stress-anxiety-checker', html_url: 'https://github.com/lakshyadevjani/iot-stress-anxiety-checker', language: 'HTML' },
   { name: 'threat', html_url: 'https://github.com/lakshyadevjani/threat', language: 'JavaScript' },
+  { name: 'spam-detection', html_url: 'https://github.com/lakshyadevjani/spam-detection', language: 'Python' },
+  { name: 'portfolio', html_url: 'https://github.com/lakshyadevjani/portfolio', language: 'JavaScript' },
 ];
 
 export default function Stats() {

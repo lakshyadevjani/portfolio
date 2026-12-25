@@ -1,0 +1,41 @@
+.project-illustration {
+  --preview-accent: #77edb4;
+  position: relative;
+  width: 100%;
+  min-height: 145px;
+  aspect-ratio: 2 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 22px);
+  overflow: hidden;
+  padding: clamp(12px, 3vw, 24px);
+  background:
+    radial-gradient(ellipse at 95% 0%, #20374b 0%, transparent 78%),
+    linear-gradient(135deg, #101822 0%, #0c111b 100%);
+  border: 1px solid #2c4050;
+  color: #d7e6f4;
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.project-illustration--spam { --preview-accent: #baa8ff; }
+.project-illustration--lakshyaos { --preview-accent: #54d7ee; }
+.project-illustration::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(#6a9bb014 1px, transparent 1px), linear-gradient(90deg, #6a9bb014 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+.project-illustration__heading { display: flex; align-items: center; gap: 12px; z-index: 1; min-width: 0; }
+.project-illustration__heading strong { display: block; color: #eef5fc !important; font: 700 clamp(16px, 2vw, 24px)/1.15 system-ui, sans-serif !important; letter-spacing: -.025em !important; }
+.project-illustration__heading small { display: block; font: 600 9px/1.3 ui-monospace, monospace; letter-spacing: .09em; color: var(--preview-accent); margin-top: 6px; }
+.project-illustration__mark { display: grid; place-content: center; flex: none; width: 48px; height: 48px; border: 1px solid var(--preview-accent); color: var(--preview-accent); background: #192936; border-radius: 11px; font-size: 14px; font-weight: 700; }
+.project-illustration__flow { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; z-index: 1; }
+.project-illustration__flow > div { display: grid; justify-items: start; align-content: start; gap: 5px; min-width: 0; padding: 7px; background: #142331; border: 1px solid #334b5d; border-radius: 7px; font-size: 9px; line-height: 1.25; overflow-wrap: anywhere; color: #bdd0e0; }
+.project-illustration__node { color: var(--preview-accent); font-size: 10px; }
+.project-illustration.os-project-hero { max-height: 265px; min-height: 160px; }
+.mini-post.project-custom .project-description { position: static; }
+.mini-post.project-custom .project-media-wrap { background: var(--bg-surface); }
+.project-source-note { display: block; font-size: 12px; margin-top: 10px; }
