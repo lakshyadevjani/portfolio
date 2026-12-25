@@ -8,7 +8,7 @@ export const siteConfig = {
   linkedinUrl: 'https://www.linkedin.com/in/lakshya-devjani-345666322/',
   // Drop your headshot at public/images/me.jpg and change avatarImage to '/images/me.jpg'
   avatarImage: '/images/me.jpg',
-  location: 'Neemrana / Ajmer, India',
+  workAvailability: 'Open to opportunities anywhere · Willing to relocate',
   status: 'Final-year B.Tech CSE (Graduating Aug 2027)',
   seeking: 'Cybersecurity • AI • Full-Stack',
   sidebarBio:

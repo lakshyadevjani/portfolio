@@ -64,7 +64,7 @@ export default function Stats() {
       label: 'Cisco Certifications',
       value: String(certifications.filter((c) => c.code === 'CISCO').length),
     },
-    { label: 'Location', value: siteConfig.location },
+    { label: 'Work availability', value: siteConfig.workAvailability },
   ];
 
   const formatDate = (iso) => {
