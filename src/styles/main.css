@@ -1169,3 +1169,15 @@ li {
     right: 0;
   }
 }
+
+/* Print the existing resume without navigation or decorative sidebar. */
+@media print {
+  body { background: #fff; color: #111; font-size: 11pt; }
+  #header, #sidebar, .drawer-panel, .drawer-backdrop, .resume-print, .link-container, .skill-button-container { display: none !important; }
+  #wrapper, #main, #resume { display: block !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: none !important; }
+  #resume .degree-item, #resume .practice-block, #resume .skill-bar { break-inside: avoid; }
+  #resume > header .title { padding: 0 0 12px !important; }
+  #resume > header .title h2::before { content: "Lakshya Devjani — "; }
+  #resume a { color: #111; }
+  #resume .skill-bar { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

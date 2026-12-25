@@ -45,6 +45,7 @@ export default function Resume() {
               <Link to="/resume">Resume</Link>
             </h2>
             <p>Education, Security Practice, Technical Skills &amp; Certifications</p>
+            <button className="button resume-print" type="button" onClick={() => { setSelectedCategory("All"); requestAnimationFrame(() => window.print()); }}>Print / Save PDF</button>
             <div className="link-container">
               {sections.map((sec) => (
                 <a key={sec.id} href={`#${sec.id}`}>

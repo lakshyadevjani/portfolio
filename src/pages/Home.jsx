@@ -9,9 +9,9 @@ export default function Home() {
         <header>
           <div className="title">
             <h2>
-              <Link to="/">About This Site</Link>
+              <Link to="/recruiter">About This Site</Link>
             </h2>
-            <p>A minimalist portfolio across cybersecurity, AI &amp; full-stack engineering</p>
+            <p>Recruiter mode — cybersecurity, AI &amp; full-stack engineering</p>
           </div>
         </header>
 
@@ -46,6 +46,8 @@ export default function Home() {
             <div className="home-highlight-value">Secure, AI-Driven Systems</div>
           </div>
         </div>
+
+        <p><Link to="/">Return to LakshyaOS desktop →</Link></p>
 
         <p>
           Browse the code behind my work on{' '}

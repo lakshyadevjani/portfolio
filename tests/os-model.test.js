@@ -1,0 +1,35 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { terminalCommand, askJessy, applications, portfolioCounts, challenges, samples } from '../src/os/model.js';
+import { projects } from '../src/data/projects.js';
+import { skills, certifications } from '../src/data/resume.js';
+
+test('all profile counts derive from existing portfolio data',()=>{
+ assert.equal(portfolioCounts.projects,projects.length);
+ assert.equal(portfolioCounts.skills,skills.length);
+ assert.equal(portfolioCounts.certifications,certifications.filter(c=>c.code==='CISCO').length);
+});
+test('terminal commands navigate to approved applications only',()=>{
+ for(const app of applications) assert.deepEqual(terminalCommand('open '+app.id).action,{type:'open',id:app.id});
+ assert.deepEqual(terminalCommand('open siem').action,{type:'open',id:'soc'});
+ assert.equal(terminalCommand('open https://example.com').action,undefined);
+ assert.equal(terminalCommand('whoami; curl attacker.test').action,undefined);
+ assert.equal(terminalCommand('sudo rm -rf /').action,undefined);
+ assert.match(terminalCommand('whoami').text,/Lakshya/);
+ assert.match(terminalCommand('projects').text,/RSA Encryption/);
+ assert.equal(terminalCommand('clear').action.type,'clear');
+});
+test('JESSY uses portfolio facts and handles missing facts honestly',()=>{
+ assert.match(askJessy('explain SIEM').text,/Scapy/);
+ assert.match(askJessy('What is his favorite colour?').text,/only answer/);
+ assert.equal(askJessy('open security centre').open,'soc');
+ assert.equal(askJessy('open https://example.com').open,undefined);
+});
+test('all demo events use documentation-only network addresses and valid severities',()=>{
+ assert.ok(samples.every(s=>/^(192\.0\.2|198\.51\.100|203\.0\.113)\.\d+$/.test(s.source)));
+ assert.ok(samples.every(s=>['Low','Medium','High'].includes(s.severity)));
+});
+test('CTF challenges contain a valid answer and explanation',()=>{
+ assert.ok(challenges.every(c=>c.options[c.answer] && c.explanation));
+ assert.equal(new Set(challenges.map(c=>c.id)).size,challenges.length);
+});
