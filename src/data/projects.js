@@ -108,7 +108,7 @@ export const projects = [
     preview: 'lakshyaos',
     link: 'https://github.com/lakshyadevjani/portfolio/tree/lakshyaos-v2',
     tech: ['React (Vite)', 'React Router', 'JavaScript', 'CSS', 'GitHub API', 'Node.js'],
-    desc: 'A browser-based portfolio operating system with draggable and resizable application windows, a simulated Linux-style terminal, security alert triage, a local portfolio assistant, CTF challenges and a recruiter-friendly resume view. Includes public GitHub statistics, responsive layouts and automated model tests. The security telemetry is simulated and commands are restricted to portfolio data.',
+    desc: 'A browser-based portfolio operating system with draggable and resizable application windows, a simulated Linux-style terminal, security alert triage, a local portfolio assistant, CTF challenges and a printable resume view. Includes public GitHub statistics, responsive layouts and automated model tests. The security telemetry is simulated and commands are restricted to portfolio data.',
   },
   {
     id: 'human-in-the-loop-ai-supervisor',

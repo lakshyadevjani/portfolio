@@ -45,8 +45,7 @@ Includes SPA deep-link rewrite configs so direct visits to `/resume`, `/projects
 
 The homepage is a personal portfolio with a working terminal, selected projects,
 project details, notebook insights and contact links. The full desktop is accessible
-at `/workspace` and the original editorial portfolio remains available at `/recruiter`,
-with existing `/about`, `/resume`, `/projects`,
+at `/workspace`, with existing `/about`, `/resume`, `/projects`,
 `/stats`, and `/contact` routes unchanged. All content continues to come from
 the original `src/data/` files. The Render static deployment stays unchanged.
 
@@ -60,7 +59,7 @@ the original `src/data/` files. The Render static deployment stays unchanged.
   personal-assistant integration. No secrets or backend are required.
 - System Monitor: public GitHub API with honest loading/error states.
 - Security Lab: optional, self-contained educational questions.
-- Recruiter mode: includes Print / Save PDF on the original resume page. No
+- Résumé: includes Print / Save PDF on the regular resume page. No
   standalone PDF is included until an actual file is supplied.
 
 Preferences are stored locally. No production dependencies were added.

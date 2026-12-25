@@ -51,12 +51,12 @@ export function TerminalApp({open}){
   }
   return <div className="os-terminal">
     <div className="os-terminal-output" aria-live="polite" onClick={e=>{if(!e.target.closest('a,button')&&!window.getSelection()?.toString())focusCommand()}}>
-      {lines.map((line,i)=><div key={i}>{line.command&&<div className="os-prompt">recruiter@lakshyaos:~$ <span>{line.command}</span></div>}<pre>{line.text}</pre>{line.link&&<a href={line.link} {...external}>Open GitHub ↗</a>}</div>)}<div ref={end}/>
+      {lines.map((line,i)=><div key={i}>{line.command&&<div className="os-prompt">visitor@lakshyaos:~$ <span>{line.command}</span></div>}<pre>{line.text}</pre>{line.link&&<a href={line.link} {...external}>Open GitHub ↗</a>}</div>)}<div ref={end}/>
     </div>
     <div className="os-terminal-controls">
       <div className="os-terminal-shortcuts" aria-label="Quick commands">{['help','whoami','projects','skills','clear'].map(cmd=><button type="button" key={cmd} onClick={()=>execute(cmd)}>{cmd}</button>)}</div>
       <form onSubmit={e=>{e.preventDefault();execute(input)}} className="os-terminal-form">
-        <label htmlFor="os-command">recruiter@lakshyaos:~$</label>
+        <label htmlFor="os-command">visitor@lakshyaos:~$</label>
         <input ref={commandInput} id="os-command" aria-label="Terminal command" type="text" inputMode="text" enterKeyHint="go" autoComplete="off" autoCapitalize="none" spellCheck="false" value={input} onChange={e=>setInput(e.target.value)} onKeyDown={key} placeholder="Type a command, e.g. help"/>
         <button type="submit" aria-label="Run command">Run ↵</button>
       </form>

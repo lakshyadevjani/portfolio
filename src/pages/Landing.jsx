@@ -165,7 +165,7 @@ export default function Landing() {
         </div>
       </section>
       <section className="section" id="contact"><div className="section-head"><h2>Let's connect.</h2></div><p>{siteConfig.workAvailability}. If you want to discuss a project or role, reach out.</p><div className="links"><a className="primary" href={'mailto:'+siteConfig.email}>Email me ↗</a><a className="plain-link" href={siteConfig.githubUrl} {...external}>GitHub ↗</a><a className="plain-link" href={siteConfig.linkedinUrl} {...external}>LinkedIn ↗</a></div></section>
-      <footer className="footer"><span>© {siteConfig.name}</span><span><a href="#home">Back to top ↑</a><Link to="/recruiter">Recruiter mode ↗</Link><Link to="/workspace">Launch workspace ↗</Link></span></footer>
+      <footer className="footer"><span>© {siteConfig.name}</span><span><a href="#home">Back to top ↑</a><Link to="/workspace">Launch workspace ↗</Link></span></footer>
     </main>
     <ProjectDetails selected={selected} close={() => setSelected(null)}/>
   </div>;
