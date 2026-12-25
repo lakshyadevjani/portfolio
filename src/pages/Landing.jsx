@@ -130,7 +130,7 @@ export default function Landing() {
           <div className="portrait-line"><img src={siteConfig.avatarImage} alt={siteConfig.name} width="58" height="58"/><p><strong>{siteConfig.name}</strong>Final-year B.Tech CSE · NIIT University</p></div>
           <h1>Building systems.<span>Testing their limits.</span></h1>
           <p className="intro">I’m interested in the places where software, security and AI meet. I build tools to understand how systems behave, where they fail, and how to make them safer.</p>
-          <div className="links"><a className="primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a><Link className="plain-link" to="/resume">View résumé ↗</Link></div>
+          <div className="links"><a className="primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a></div>
           <p className="availability"><i aria-hidden="true"/>{siteConfig.workAvailability}</p>
         </div>
         <HomeTerminal/>
@@ -149,7 +149,7 @@ export default function Landing() {
       <section className="section" id="about">
         <div className="section-head"><h2>About me</h2></div>
         <div className="section-grid">
-          <div><h3>Learning by building</h3><p>I’m a B.Tech Computer Science Engineering student at NIIT University. My projects range from security monitoring and browser cryptography to AI assistants and software automation.</p><p>I'm open to internships and collaborations in cybersecurity, AI and software engineering.</p><Link className="outline-link" to="/resume">Education &amp; credentials ↗</Link></div>
+          <div><h3>Learning by building</h3><p>I’m a B.Tech Computer Science Engineering student at NIIT University. My projects range from security monitoring and browser cryptography to AI assistants and software automation.</p><p>I'm open to internships and collaborations in cybersecurity, AI and software engineering.</p><Link className="outline-link" to="/workspace?app=career">Education &amp; credentials ↗</Link></div>
           <div><h3>Technical interests</h3><p>Application security, incident monitoring, applied cryptography, AI-assisted engineering, and cloud tooling.</p><h3>Outside the terminal</h3><p>I also write poetry and have participated in open mic events and college poetry activities.</p></div>
         </div>
       </section>
