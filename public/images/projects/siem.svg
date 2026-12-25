@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141923"/>
+      <stop offset="100%" stop-color="#1f2a3d"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2e59ba"/>
+      <stop offset="100%" stop-color="#6adcfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="540" fill="url(#bg)"/>
+  <!-- subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 90h1200M0 180h1200M0 270h1200M0 360h1200M0 450h1200"/>
+    <path d="M150 0v540M300 0v540M450 0v540M600 0v540M750 0v540M900 0v540M1050 0v540"/>
+  </g>
+  <!-- Top dashboard chrome -->
+  <rect x="70" y="54" width="1060" height="360" fill="#0f141d" stroke="#2d3b52" stroke-width="1.5"/>
+  <rect x="70" y="54" width="1060" height="36" fill="#182130"/>
+  <circle cx="94" cy="72" r="5" fill="#c3423f"/>
+  <circle cx="114" cy="72" r="5" fill="#e0a458"/>
+  <circle cx="134" cy="72" r="5" fill="#52b788"/>
+  <text x="165" y="76" font-family="monospace" font-size="12" fill="#8ea4c8">SIEM // PACKET &amp; LOG TELEMETRY + LLM TRIAGE</text>
+  <!-- KPI cards -->
+  <g font-family="monospace">
+    <rect x="96" y="112" width="230" height="68" fill="#151d2b" stroke="#2a384f"/>
+    <text x="114" y="135" font-size="11" fill="#7d90b0">TCP/UDP HEADERS</text>
+    <text x="114" y="162" font-size="22" font-weight="bold" fill="#e6edf7">SCAPY LIVE</text>
+
+    <rect x="346" y="112" width="230" height="68" fill="#151d2b" stroke="#2a384f"/>
+    <text x="364" y="135" font-size="11" fill="#7d90b0">REPUTATION CHECK</text>
+    <text x="364" y="162" font-size="22" font-weight="bold" fill="#6adcfa">BLOCKLIST.DE</text>
+
+    <rect x="596" y="112" width="230" height="68" fill="#151d2b" stroke="#2a384f"/>
+    <text x="614" y="135" font-size="11" fill="#7d90b0">AI LOG ANALYST</text>
+    <text x="614" y="162" font-size="22" font-weight="bold" fill="#a5b4fc">GROQ / OLLAMA</text>
+
+    <rect x="846" y="112" width="258" height="68" fill="#1d1820" stroke="#5b2c32"/>
+    <text x="864" y="135" font-size="11" fill="#d98a8a">ALERT PIPELINE</text>
+    <text x="864" y="162" font-size="22" font-weight="bold" fill="#f07167">REAL-TIME</text>
+  </g>
+  <!-- Telemetry chart -->
+  <rect x="96" y="200" width="660" height="190" fill="#151d2b" stroke="#2a384f"/>
+  <path d="M120 350 L180 315 L240 328 L300 278 L360 296 L420 245 L480 272 L540 230 L600 264 L660 240 L730 258" fill="none" stroke="url(#line)" stroke-width="3"/>
+  <path d="M120 365 L180 348 L240 352 L300 320 L360 330 L420 302 L480 318 L540 288 L600 306 L660 294 L730 302" fill="none" stroke="#c3423f" stroke-width="2" stroke-dasharray="6 5"/>
+  <g stroke="#2a384f" stroke-width="1">
+    <path d="M120 250h610M120 300h610M120 350h610"/>
+  </g>
+  <!-- Right analyst panel -->
+  <rect x="776" y="200" width="328" height="190" fill="#151d2b" stroke="#2a384f"/>
+  <text x="796" y="226" font-family="monospace" font-size="11" fill="#6adcfa">ANALYST_CHAT // DOCKER + JENKINS</text>
+  <rect x="796" y="242" width="288" height="32" fill="#1c273a"/>
+  <rect x="808" y="255" width="180" height="6" fill="#64748b"/>
+  <rect x="796" y="286" width="288" height="44" fill="#182235" stroke="#2e59ba"/>
+  <rect x="808" y="300" width="220" height="6" fill="#93c5fd"/>
+  <rect x="808" y="314" width="150" height="6" fill="#64748b"/>
+  <rect x="796" y="344" width="288" height="28" fill="#1c273a"/>
+  <rect x="808" y="355" width="120" height="6" fill="#c3423f"/>
+</svg>

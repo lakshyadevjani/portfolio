@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#132033"/>
+      <stop offset="100%" stop-color="#1e3552"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="540" fill="url(#bg)"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 90h1200M0 180h1200M0 270h1200M0 360h1200M0 450h1200"/>
+    <path d="M200 0v540M400 0v540M600 0v540M800 0v540M1000 0v540"/>
+  </g>
+  <!-- Dashboard panel -->
+  <rect x="76" y="64" width="1048" height="330" fill="#0f1826" stroke="#2c496e" stroke-width="1.5"/>
+  <rect x="76" y="64" width="1048" height="36" fill="#17273c"/>
+  <text x="102" y="87" font-family="monospace" font-size="12" fill="#93c5fd">AZURE CI/CD  //  DOCKER + KUBERNETES  //  POWER BI FRAUD ANALYTICS</text>
+
+  <!-- Bar chart -->
+  <g>
+    <rect x="114" y="250" width="44" height="106" fill="#2e59ba"/>
+    <rect x="178" y="210" width="44" height="146" fill="#3b82f6"/>
+    <rect x="242" y="232" width="44" height="124" fill="#2e59ba"/>
+    <rect x="306" y="138" width="44" height="218" fill="#c3423f"/>
+    <rect x="370" y="220" width="44" height="136" fill="#3b82f6"/>
+    <rect x="434" y="242" width="44" height="114" fill="#2e59ba"/>
+    <rect x="498" y="180" width="44" height="176" fill="#60a5fa"/>
+    <rect x="562" y="156" width="44" height="200" fill="#c3423f"/>
+    <rect x="626" y="238" width="44" height="118" fill="#3b82f6"/>
+    <line x1="100" y1="356" x2="690" y2="356" stroke="#47668e" stroke-width="1.5"/>
+    <!-- Anomaly threshold line -->
+    <line x1="100" y1="172" x2="690" y2="172" stroke="#f87171" stroke-width="1.5" stroke-dasharray="8 6"/>
+    <text x="114" y="160" font-family="monospace" font-size="11" fill="#fca5a5">ANOMALY ALERT THRESHOLD</text>
+  </g>
+
+  <!-- Right side pipeline & alerts -->
+  <g font-family="monospace">
+    <rect x="734" y="126" width="354" height="72" fill="#172438" stroke="#3b82f6"/>
+    <text x="756" y="154" font-size="12" fill="#93c5fd">CLOUD PIPELINE</text>
+    <text x="756" y="178" font-size="13" font-weight="bold" fill="#e2e8f0">Azure → Docker → Kubernetes</text>
+
+    <rect x="734" y="216" width="354" height="68" fill="#261922" stroke="#c3423f"/>
+    <text x="756" y="243" font-size="12" fill="#fca5a5">SUSPICIOUS ACTIVITY ALERT</text>
+    <text x="756" y="266" font-size="12" fill="#e2e8f0">Unusual transaction spikes flagged</text>
+
+    <rect x="734" y="302" width="354" height="54" fill="#172438" stroke="#2c496e"/>
+    <text x="756" y="334" font-size="12" fill="#cbd5e1">ONLINE BANKING • POWER BI DASHBOARD</text>
+  </g>
+</svg>

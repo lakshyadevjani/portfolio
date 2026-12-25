@@ -1,0 +1,63 @@
+import { Link } from 'react-router-dom';
+import Layout from '../components/Layout';
+import { siteConfig } from '../data/site';
+
+export default function Home() {
+  return (
+    <Layout title="Home">
+      <article className="post" id="index">
+        <header>
+          <div className="title">
+            <h2>
+              <Link to="/">About This Site</Link>
+            </h2>
+            <p>A minimalist portfolio across cybersecurity, AI &amp; full-stack engineering</p>
+          </div>
+        </header>
+
+        <p>
+          Welcome to my portfolio. I&apos;m <strong>{siteConfig.name}</strong>, a
+          final-year B.Tech Computer Science Engineering student at NIIT University
+          graduating in <strong>August 2027</strong>, currently looking for a
+          final-semester internship where I can build secure, reliable, and
+          AI-assisted software.
+        </p>
+
+        <p>
+          Please feel free to read more <Link to="/about">about me</Link>, check out
+          my <Link to="/resume">resume</Link>, explore my{' '}
+          <Link to="/projects">projects</Link>, view live{' '}
+          <Link to="/stats">site &amp; GitHub stats</Link>, or{' '}
+          <Link to="/contact">contact</Link> me directly.
+        </p>
+
+        <div className="home-highlights">
+          <div className="home-highlight-cell">
+            <div className="home-highlight-label">Graduation</div>
+            <div className="home-highlight-value">August 2027</div>
+          </div>
+          <div className="home-highlight-cell">
+            <div className="home-highlight-label">Focus Areas</div>
+            <div className="home-highlight-value">Cyber • AI • Full-Stack</div>
+          </div>
+          <div className="home-highlight-cell">
+            <div className="home-highlight-label">Availability</div>
+            <div className="home-highlight-value">Final-Sem Internship</div>
+          </div>
+        </div>
+
+        <p>
+          Browse the code behind my work on{' '}
+          <a href={siteConfig.githubUrl} target="_blank" rel="noreferrer">
+            GitHub
+          </a>{' '}
+          or connect with me on{' '}
+          <a href={siteConfig.linkedinUrl} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+          .
+        </p>
+      </article>
+    </Layout>
+  );
+}
