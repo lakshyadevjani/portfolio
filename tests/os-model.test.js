@@ -58,3 +58,13 @@ test('AI Supervisor is listed and JESSY directs visitors to its exact project',(
   assert.equal(askJessy('Explain the human-in-the-loop AI supervisor').project,id);
   assert.match(askJessy('Tell me about LiveKit').text,/human supervisor/);
 });
+
+test('landing and workspace terminals share the portfolio command model',()=>{
+ assert.deepEqual(terminalCommand('workspace').action,{type:'route',path:'/workspace'});
+ assert.equal(terminalCommand('about').text,terminalCommand('whoami').text);
+ assert.equal(terminalCommand('ls projects/').text,terminalCommand('projects').text);
+ assert.match(terminalCommand('help').text,/workspace/);
+ assert.match(terminalCommand('neofetch').text,/LakshyaOS 3\.0/);
+ assert.equal(terminalCommand('open constructor').action,undefined);
+ assert.equal(terminalCommand('open __proto__').action,undefined);
+});

@@ -17,7 +17,7 @@ export const applications = [
   { id: 'contact', name: 'Communications', symbol: '@', description: 'Get in touch', color: 'cyan' },
   { id: 'settings', name: 'Settings', symbol: 'OS', description: 'Personalise the desktop', color: 'blue' },
 ];
-export const commands = ['help','whoami','ls','pwd','clear','history','skills','projects','education','certifications','github','contact','resume','neofetch','cat about.txt','cat education.txt','cat skills.txt','cat projects.txt','nmap skills','sudo hire-lakshya', ...applications.map(a=>'open '+a.id),'open siem'];
+export const commands = ['help','whoami','about','ls','ls projects/','workspace','pwd','clear','history','skills','projects','education','certifications','github','contact','resume','neofetch','cat about.txt','cat education.txt','cat skills.txt','cat projects.txt','nmap skills','sudo hire-lakshya', ...applications.map(a=>'open '+a.id),'open siem'];
 export const portfolioCounts = { projects: projects.length, skills: skills.length, certifications: certifications.filter(c=>c.code==='CISCO').length };
 const projectList = () => projects.map(p=>p.title).join('\n');
 const skillList = () => skills.map(s=>s.title).join('\n');
@@ -37,15 +37,16 @@ export function terminalCommand(input, history = []) {
     case 'history': return output(history.join('\n'));
     case 'pwd': return output('/home/lakshya/portfolio');
     case 'ls': return output('about.txt   skills.txt   projects.txt   education.txt');
-    case 'whoami': case 'cat about.txt': return output(siteConfig.sidebarBio);
+    case 'whoami': case 'about': case 'cat about.txt': return output(siteConfig.sidebarBio);
     case 'skills': case 'cat skills.txt': case 'nmap skills': return output(skillList());
-    case 'projects': case 'cat projects.txt': return output(projectList());
+    case 'projects': case 'ls projects/': case 'cat projects.txt': return output(projectList());
     case 'education': case 'cat education.txt': return output(educationList());
     case 'certifications': return output(certifications.map(c=>c.code+' · '+c.name).join('\n'));
     case 'github': return output(siteConfig.githubUrl,{type:'link',url:siteConfig.githubUrl});
     case 'contact': case 'sudo hire-lakshya': return output(siteConfig.email,{type:'open',id:'contact'});
+    case 'workspace': return output('Opening LakshyaOS workspace…',{type:'route',path:'/workspace'});
     case 'resume': return output('Opening professional resume…',{type:'route',path:'/resume'});
-    case 'neofetch': return output('╔═══════╗  LakshyaOS 2.0\n║ L / D ║  '+siteConfig.name+'\n╚═══════╝  '+portfolioCounts.projects+' projects · '+portfolioCounts.skills+' skills · '+portfolioCounts.certifications+' Cisco credentials\nRuntime: browser sandbox');
+    case 'neofetch': return output('╔═══════╗  LakshyaOS 3.0\n║ L / D ║  '+siteConfig.name+'\n╚═══════╝  '+portfolioCounts.projects+' projects · '+portfolioCounts.skills+' skills · '+portfolioCounts.certifications+' Cisco credentials\nRuntime: browser sandbox');
     default: return output('Command not found. Type help for the allowed commands.');
   }
 }

@@ -1,7 +1,8 @@
 .lakshya-os {
-  --os-bg:#080c12; --os-panel:#0f1721; --os-surface:#141e2b; --os-line:#263344; --os-text:#e9f1f8; --os-muted:#95a9bc; --os-accent:#54d7ee; --os-glow:rgba(84,215,238,.14); --os-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --os-bg:#101114; --os-panel:#161920; --os-surface:#20232a; --os-line:#333741; --os-text:#f1f3f5; --os-muted:#a5acb9; --os-accent:#779dff; --os-glow:rgba(119,157,255,.12); --os-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
   position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--os-bg);color:var(--os-text);font-family:Inter,'Source Sans 3',system-ui,sans-serif;line-height:1.5;isolation:isolate;font-size:14px;
 }
+.lakshya-os.theme-cyan{--os-accent:#54d7ee;--os-glow:rgba(84,215,238,.14)}
 .lakshya-os.theme-emerald{--os-accent:#55e0a5;--os-glow:rgba(85,224,165,.14)}
 .lakshya-os.theme-violet{--os-accent:#b5a2fa;--os-glow:rgba(181,162,250,.15)}
 .lakshya-os *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#344859 transparent}
@@ -134,3 +135,49 @@
 @media(max-width:400px){.os-hero{grid-template-columns:1fr}.os-profile-visual{display:none}.os-app-card small{display:none}.os-featured-grid{grid-template-columns:1fr}.os-app-card .os-icon{width:32px;height:32px}.os-topbar{padding:0 8px}.os-brand{font-size:15px!important}}
 @media(max-width:760px){.os-window:not(.active){visibility:hidden;pointer-events:none}.os-window.active{visibility:visible}}
 @media(min-width:1250px){.os-app-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.os-app-card{min-height:70px}.os-app-card small{font-size:10px}.os-app-card strong{font-size:12px}.os-launch-arrow{display:none}.os-profile-visual{max-width:210px}.os-hero{padding-top:9px;padding-bottom:23px}}
+
+/* Graphite & Cobalt workspace: default palette matches the landing page, with restrained, flat surfaces. */
+.os-wallpaper{background:var(--os-bg)}
+.os-wallpaper:before,.os-wallpaper-orb,.os-wallpaper-ring{display:none}
+.os-topbar,.os-dock,.os-inspector{background:#14171d}
+.os-inspector,.os-rail{border-color:var(--os-line)}
+.os-status-dot,.os-dock-status i,.os-availability i{box-shadow:none}
+.os-brand-mark,.os-mini-avatar{border-radius:3px;box-shadow:none}
+.os-icon,.os-icon-violet,.os-icon-blue,.os-icon-amber,.os-icon-green{background:#1c2536;color:var(--os-accent);border-color:#3c4a66;box-shadow:none;border-radius:4px}
+.os-photo-frame{background:#161920;box-shadow:none;border-radius:4px;border-color:#414e68;transform:none}
+.os-photo-frame img{border-radius:2px;filter:none}
+.os-hero h1>span{color:#a5acb9}
+.os-focus-list i,.os-focus-list i.focus-1,.os-focus-list i.focus-2,.os-focus-list i.focus-3{background:var(--os-accent)}
+.lakshya-os :is(.os-app-card,.os-featured,.os-inspector-link,.os-btn,.os-primary){border-radius:4px;box-shadow:none}
+.lakshya-os :is(.os-app-card,.os-featured,.os-inspector-link,.os-btn){background:#171b23;border-color:var(--os-line)}
+.lakshya-os :is(.os-app-card,.os-featured,.os-inspector-link,.os-btn):hover{background:#202735;border-color:var(--os-accent)}
+.lakshya-os .os-primary{background:var(--os-accent);border-color:var(--os-accent);color:#111827}
+.lakshya-os .os-primary:hover{background:#a3baff;color:#111827!important}
+.lakshya-os .os-recruiter,.lakshya-os .os-search-trigger{background:#171b23!important;border-radius:4px!important;border-color:#414e68!important}
+.lakshya-os .os-portfolio-home{color:var(--os-text);font-size:12px;white-space:nowrap;padding:7px 0}
+.os-window{background:#12151b;border-color:#414958;border-radius:5px;box-shadow:0 16px 55px #0009}
+.os-window.active{border-color:var(--os-accent);box-shadow:0 16px 55px #0009}
+.os-window-header{background:#20232a;border-color:#414958}
+.os-window-controls button{background:#2a303b;border-radius:3px;color:#b7c2d5}
+.os-window-controls button:hover{background:#3a4660}
+.os-brief,.os-stat,.os-project,.os-list,.os-file-list button,.os-chat-message,.os-alerts button,.os-launcher-list button{background:#191d25;border-color:var(--os-line);border-radius:4px}
+.os-list>div{background:#191d25}
+.os-resize{border-radius:0}
+.os-chips button,.os-tags span{background:#202633;border-radius:3px;border-color:#3c4657}
+.lakshya-os input:not([type=checkbox]){background:#10141b;border-color:#414958;border-radius:4px}
+.os-terminal{background:#0d1016;color:#b0bacb}
+.os-terminal pre{color:#b0bacb}
+.os-prompt,.os-terminal-form label{color:var(--os-accent)}
+.os-terminal-controls{background:#141923;border-color:#2d374b}
+.lakshya-os .os-terminal-shortcuts button{background:#1a2130;border-color:#414e68;color:var(--os-accent);border-radius:3px}
+.lakshya-os .os-terminal-shortcuts button:hover{background:#26344e}
+.lakshya-os .os-terminal-form input{background:#0d1119;border-color:#5269a0;border-radius:3px;caret-color:var(--os-accent)}
+.lakshya-os .os-terminal-form input:focus{outline-color:var(--os-accent);border-color:var(--os-accent)}
+.lakshya-os .os-terminal-form input::placeholder{color:#8c9bb5}
+.lakshya-os .os-terminal-form button{background:#1a2439;border-color:#4d6397;color:var(--os-accent);border-radius:3px}
+.os-bars i{background:var(--os-accent);opacity:.78;border-radius:1px}
+.os-launcher{background:#191d25;border-color:#414e68;border-radius:5px}
+.lakshya-os .os-dock-launch,.lakshya-os .os-dock-home{background:#202633;border-color:#414e68;border-radius:4px}
+.os-dock-windows button{border-radius:4px}
+.os-boot{background:#101114}
+@media(max-width:760px){.os-top-actions{gap:7px}.lakshya-os .os-portfolio-home{font-size:18px;line-height:1}.os-portfolio-home span{display:none}.lakshya-os .os-recruiter{padding:6px;font-size:10px}}

@@ -1,6 +1,6 @@
 # Lakshya Devjani — Portfolio
 
-A minimalist editorial-style portfolio built with **React + Vite + React Router**, modeled after the clean light-mode *Future Imperfect* layout.
+An original Graphite & Cobalt cybersecurity portfolio built with **React + Vite + React Router**, with a working portfolio terminal and an optional interactive desktop.
 
 ## Local Development
 
@@ -41,16 +41,19 @@ Includes SPA deep-link rewrite configs so direct visits to `/resume`, `/projects
 - **Render Static Sites**: uses `render.yaml` (`/* -> /index.html`).
 - **Netlify**: uses `public/_redirects` (`/* /index.html 200`).
 
-## LakshyaOS 2.0 (development branch)
+## LakshyaOS 3.0
 
-The homepage is an interactive desktop; the original editorial portfolio remains
-available at `/recruiter`, with existing `/about`, `/resume`, `/projects`,
+The homepage is a personal portfolio with a working terminal, selected projects,
+project details, notebook insights and contact links. The full desktop is accessible
+at `/workspace` and the original editorial portfolio remains available at `/recruiter`,
+with existing `/about`, `/resume`, `/projects`,
 `/stats`, and `/contact` routes unchanged. All content continues to come from
 the original `src/data/` files. The Render static deployment stays unchanged.
 
 - Application launcher: **Ctrl/Cmd + K**; desktop apps support dragging, resizing,
   minimising and maximising; mobile uses full-screen apps.
-- Terminal: type `help` for the allowlisted portfolio commands. No system shell,
+- Both terminal interfaces: type `help` for the allowlisted portfolio commands.
+  `workspace` opens the desktop; `open siem` launches its Security Centre. No system shell,
   arbitrary command execution, or network scanning.
 - Security Centre: synthetic records and documentation-only IP addresses.
 - JESSY: local, deterministic portfolio FAQ and navigation; no LLM or private
