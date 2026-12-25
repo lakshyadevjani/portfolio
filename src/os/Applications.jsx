@@ -30,12 +30,38 @@ export function SkillsApp({open}) {
   return <div className="os-app-content"><Heading title="Arsenal" subtitle={skills.length+' technical skills · Self-assessed proficiency'}/><input className="os-input" aria-label="Search skills" placeholder="Find a skill…" value={query} onChange={e=>setQuery(e.target.value)}/><Chips items={['All',...skillCategories.map(c=>c.name)]} value={category} onChange={setCategory}/><div className="os-skill-grid">{list.map(s=>{const relevant=projects.filter(p=>p.tech.some(t=>s.title.toLowerCase().includes(t.toLowerCase())||t.toLowerCase().includes(s.title.toLowerCase())));return <article className="os-brief" key={s.title}><strong>{s.title}</strong><div className="os-skill-meter" aria-label={s.competency+' out of 5'}>{Array.from({length:5},(_,i)=><span key={i} className={i<s.competency?'filled':''}/>)}</div><div className="os-meta">{s.category.join(' · ')}</div>{relevant.slice(0,2).map(p=><button className="os-text-button os-skill-link" key={p.id} onClick={()=>open('projects',p.id)}>{p.title} ↗</button>)}</article>})}</div>{!list.length&&<p>No matching skills.</p>}</div>
 }
 export function TerminalApp({open}){
-  const [lines,setLines]=useState([{text:'LakshyaOS terminal · browser sandbox\nType help to see commands.'}]),[input,setInput]=useState(''),[history,setHistory]=useState([]),[position,setPosition]=useState(-1);
-  const navigate=useNavigate(),end=useRef(null);
+  const [lines,setLines]=useState([{text:'Welcome to LakshyaOS Terminal.\nType help and press Enter to see available commands.\nPortfolio commands only — no access to the hosting server.'}]),[input,setInput]=useState(''),[history,setHistory]=useState([]),[position,setPosition]=useState(-1);
+  const navigate=useNavigate(),end=useRef(null),commandInput=useRef(null);
+  const focusCommand=()=>commandInput.current?.focus({preventScroll:true});
   useEffect(()=>{end.current?.scrollIntoView({block:'nearest'})},[lines]);
-  function run(e){e.preventDefault();const cmd=input.trim();if(!cmd)return;const nextHistory=[...history,cmd];const result=terminalCommand(cmd,nextHistory);setHistory(nextHistory);setInput('');setPosition(-1);if(result.action?.type==='clear'){setLines([]);return;}setLines(l=>[...l,{command:cmd,text:result.text,link:result.action?.type==='link'?result.action.url:null}]);if(result.action?.type==='open')open(result.action.id);if(result.action?.type==='route')navigate(result.action.path)}
-  function key(e){if(e.key==='Tab'&&input){const match=commands.find(c=>c.startsWith(input.toLowerCase()));if(match){e.preventDefault();setInput(match)}}if(e.key==='ArrowUp'){e.preventDefault();if(history.length){const p=position<0?history.length-1:Math.max(0,position-1);setPosition(p);setInput(history[p])}}if(e.key==='ArrowDown'){e.preventDefault();if(position<0||position>=history.length-1){setPosition(-1);setInput('')}else{setPosition(position+1);setInput(history[position+1])}}}
-  return <div className="os-terminal"><div className="os-terminal-output" aria-live="polite">{lines.map((line,i)=><div key={i}>{line.command&&<div className="os-prompt">recruiter@lakshyaos:~$ <span>{line.command}</span></div>}<pre>{line.text}</pre>{line.link&&<a href={line.link} {...external}>Open GitHub ↗</a>}</div>)}<div ref={end}/></div><form onSubmit={run} className="os-terminal-form"><label htmlFor="os-command">recruiter@lakshyaos:~$</label><input id="os-command" autoComplete="off" spellCheck="false" value={input} onChange={e=>setInput(e.target.value)} onKeyDown={key} placeholder="help"/><button type="submit" aria-label="Run command">↵</button></form></div>
+  function execute(raw){
+    const cmd=raw.trim();
+    if(!cmd){focusCommand();return}
+    const nextHistory=[...history,cmd],result=terminalCommand(cmd,nextHistory);
+    setHistory(nextHistory);setInput('');setPosition(-1);focusCommand();
+    if(result.action?.type==='clear'){setLines([]);return}
+    setLines(l=>[...l,{command:cmd,text:result.text,link:result.action?.type==='link'?result.action.url:null}]);
+    if(result.action?.type==='open')open(result.action.id);
+    if(result.action?.type==='route')navigate(result.action.path);
+  }
+  function key(e){
+    if(e.key==='Tab'&&!e.shiftKey&&input){const match=commands.find(c=>c.length>input.length&&c.startsWith(input.toLowerCase()));if(match){e.preventDefault();setInput(match)}}
+    if(e.key==='ArrowUp'){e.preventDefault();if(history.length){const p=position<0?history.length-1:Math.max(0,position-1);setPosition(p);setInput(history[p])}}
+    if(e.key==='ArrowDown'){e.preventDefault();if(position<0||position>=history.length-1){setPosition(-1);setInput('')}else{setPosition(position+1);setInput(history[position+1])}}
+  }
+  return <div className="os-terminal">
+    <div className="os-terminal-output" aria-live="polite" onClick={e=>{if(!e.target.closest('a,button')&&!window.getSelection()?.toString())focusCommand()}}>
+      {lines.map((line,i)=><div key={i}>{line.command&&<div className="os-prompt">recruiter@lakshyaos:~$ <span>{line.command}</span></div>}<pre>{line.text}</pre>{line.link&&<a href={line.link} {...external}>Open GitHub ↗</a>}</div>)}<div ref={end}/>
+    </div>
+    <div className="os-terminal-controls">
+      <div className="os-terminal-shortcuts" aria-label="Quick commands">{['help','whoami','projects','skills','clear'].map(cmd=><button type="button" key={cmd} onClick={()=>execute(cmd)}>{cmd}</button>)}</div>
+      <form onSubmit={e=>{e.preventDefault();execute(input)}} className="os-terminal-form">
+        <label htmlFor="os-command">recruiter@lakshyaos:~$</label>
+        <input ref={commandInput} id="os-command" aria-label="Terminal command" type="text" inputMode="text" enterKeyHint="go" autoComplete="off" autoCapitalize="none" spellCheck="false" value={input} onChange={e=>setInput(e.target.value)} onKeyDown={key} placeholder="Type a command, e.g. help"/>
+        <button type="submit" aria-label="Run command">Run ↵</button>
+      </form>
+    </div>
+  </div>
 }
 export function SocApp(){
   const [severity,setSeverity]=useState('All'),[query,setQuery]=useState(''),[selected,setSelected]=useState(samples[0]);

@@ -21,7 +21,7 @@ function Clock(){const [now,setNow]=useState(()=>new Date());useEffect(()=>{cons
 function AppWindow({win,index,open,close,minimise,focus,toggleMax,move,resize,stage,appProps,active}){
   const drag=useRef(null),size=useRef(null),app=applications.find(a=>a.id===win.id),Component=appMap[win.id];
   const windowRef=useRef(null);
-  useEffect(()=>{if(active && !win.min && !windowRef.current?.contains(document.activeElement)){windowRef.current?.querySelector('.os-window-header')?.focus({preventScroll:true})}},[active,win.min]);
+  useEffect(()=>{if(active && !win.min && !windowRef.current?.contains(document.activeElement)){windowRef.current?.querySelector(win.id==='terminal'?'#os-command':'.os-window-header')?.focus({preventScroll:true})}},[active,win.min]);
   function start(e,type){if(e.button!==0||win.max||window.innerWidth<=760||e.target.closest('button'))return;focus(win.id);const frame=stage.current.getBoundingClientRect(),rect=windowRef.current.getBoundingClientRect();const data={x:e.clientX,y:e.clientY,left:rect.left-frame.left,top:rect.top-frame.top,width:rect.width,height:rect.height,frame};if(type==='move')drag.current=data;else size.current=data;e.currentTarget.setPointerCapture(e.pointerId);e.preventDefault()}
   function change(e,type){const data=type==='move'?drag.current:size.current;if(!data)return;if(type==='move'){move(win.id,Math.max(0,Math.min(data.frame.width-data.width,data.left+e.clientX-data.x)),Math.max(0,Math.min(data.frame.height-44,data.top+e.clientY-data.y)))}else resize(win.id,Math.max(320,Math.min(data.frame.width-data.left,data.width+e.clientX-data.x)),Math.max(240,Math.min(data.frame.height-data.top,data.height+e.clientY-data.y)))}
   function end(){drag.current=null;size.current=null}
