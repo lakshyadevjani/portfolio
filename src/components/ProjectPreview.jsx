@@ -1,6 +1,12 @@
 import './project-preview.css';
 
 const previews = {
+  hitl: {
+    name: 'AI Supervisor',
+    mark: 'HITL',
+    summary: 'HUMAN OVERSIGHT',
+    steps: ['Voice request', 'Supervisor review', 'Answer delivery'],
+  },
   vulnscan: {
     name: 'VulnScan',
     mark: 'CVE',

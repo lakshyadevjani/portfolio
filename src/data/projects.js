@@ -110,4 +110,14 @@ export const projects = [
     tech: ['React (Vite)', 'React Router', 'JavaScript', 'CSS', 'GitHub API', 'Node.js'],
     desc: 'A browser-based portfolio operating system with draggable and resizable application windows, a simulated Linux-style terminal, security alert triage, a local portfolio assistant, CTF challenges and a recruiter-friendly resume view. Includes public GitHub statistics, responsive layouts and automated model tests. The security telemetry is simulated and commands are restricted to portfolio data.',
   },
+  {
+    id: 'human-in-the-loop-ai-supervisor',
+    title: 'Human-in-the-Loop AI Supervisor',
+    category: 'AI',
+    date: 'Dec 2026',
+    preview: 'hitl',
+    link: 'https://github.com/lakshyadevjani/human-in-the-loop-ai-supervisor',
+    tech: ['Python', 'LiveKit', 'Groq API', 'Flask', 'SQLite', 'FFmpeg'],
+    desc: 'A voice-AI customer support prototype for a salon use case. The agent handles routine questions through a knowledge base and escalates uncertain requests to a human supervisor through a Flask dashboard. Supervisor responses are stored in SQLite, added to the knowledge base and delivered during active LiveKit calls when available. Uses Groq for speech and language processing and FFmpeg for audio handling.',
+  },
 ];

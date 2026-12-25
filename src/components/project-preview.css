@@ -18,6 +18,7 @@
   text-align: left;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
+.project-illustration--hitl { --preview-accent: #ffc475; }
 .project-illustration--spam { --preview-accent: #baa8ff; }
 .project-illustration--lakshyaos { --preview-accent: #54d7ee; }
 .project-illustration::before {

@@ -56,7 +56,9 @@ export function askJessy(question) {
     if(target && target.id!=='jessy')return {text:'Opening '+target.name+'.',open:target.id};
     if(q.includes('siem'))return {text:'Opening the simulated Security Centre.',open:'soc'};
   }
-  const project = /vulnscan|dependency vulnerab|dependency scanner/.test(q)
+  const project = /human[- ]in[- ]the[- ]loop|hitl|ai supervisor|voice supervisor|livekit/.test(q)
+    ? projects.find(p=>p.id==='human-in-the-loop-ai-supervisor')
+    : /vulnscan|dependency vulnerab|dependency scanner/.test(q)
     ? projects.find(p=>p.id==='vulnscan-dependency-scanner')
     : /spam|spam-detector/.test(q)
       ? projects.find(p=>p.id==='ai-spam-detection')

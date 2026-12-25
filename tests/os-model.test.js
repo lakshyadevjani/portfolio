@@ -35,7 +35,7 @@ test('CTF challenges contain a valid answer and explanation',()=>{
 });
 test('new projects are available throughout the portfolio without exposing the private repo',()=>{
   const ids=['vulnscan-dependency-scanner','ai-spam-detection','lakshyaos-portfolio'];
-  assert.equal(projects.length,10);
+  assert.equal(projects.length,11);
   for(const id of ids) assert.ok(projects.some(p=>p.id===id));
   assert.ok(projects.find(p=>p.id===ids[0]).link===null);
   assert.ok(projects.find(p=>p.id===ids[1]).attribution.url.includes('adamspd'));
@@ -45,4 +45,16 @@ test('new projects are available throughout the portfolio without exposing the p
   assert.equal(askJessy('What is VulnScan?').project,ids[0]);
   assert.equal(askJessy('Explain the spam project').project,ids[1]);
   assert.equal(askJessy('What is LakshyaOS?').project,ids[2]);
+});
+
+test('AI Supervisor is listed and JESSY directs visitors to its exact project',()=>{
+  const id='human-in-the-loop-ai-supervisor';
+  const project=projects.find(p=>p.id===id);
+  assert.ok(project);
+  assert.equal(project.category,'AI');
+  assert.ok(project.tech.includes('LiveKit'));
+  assert.ok(project.tech.includes('Groq API'));
+  assert.match(terminalCommand('projects').text,/Human-in-the-Loop AI Supervisor/);
+  assert.equal(askJessy('Explain the human-in-the-loop AI supervisor').project,id);
+  assert.match(askJessy('Tell me about LiveKit').text,/human supervisor/);
 });
