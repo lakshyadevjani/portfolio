@@ -181,3 +181,5 @@
 .os-dock-windows button{border-radius:4px}
 .os-boot{background:#101114}
 @media(max-width:760px){.os-top-actions{gap:7px}.lakshya-os .os-portfolio-home{font-size:18px;line-height:1}.os-portfolio-home span{display:none}}
+
+.lakshya-os .os-featured .os-featured-preview{height:90px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(120deg,#101e28,#183c3b);color:var(--os-accent);border-bottom:1px solid var(--os-line);gap:5px}.os-featured-preview strong{font:700 24px var(--os-mono)}.os-featured-preview small{font:9px var(--os-mono);letter-spacing:.08em}@media(max-width:760px){.lakshya-os .os-featured .os-featured-preview{height:110px}}

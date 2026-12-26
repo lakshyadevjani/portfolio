@@ -35,7 +35,7 @@ test('CTF challenges contain a valid answer and explanation',()=>{
 });
 test('new projects are available throughout the portfolio without exposing the private repo',()=>{
   const ids=['vulnscan-dependency-scanner','ai-spam-detection','lakshyaos-portfolio'];
-  assert.equal(projects.length,11);
+  assert.equal(projects.length,12);
   for(const id of ids) assert.ok(projects.some(p=>p.id===id));
   assert.ok(projects.find(p=>p.id===ids[0]).link===null);
   assert.ok(projects.find(p=>p.id===ids[1]).attribution.url.includes('adamspd'));
@@ -67,4 +67,17 @@ test('landing and workspace terminals share the portfolio command model',()=>{
  assert.match(terminalCommand('neofetch').text,/LakshyaOS 3\.0/);
  assert.equal(terminalCommand('open constructor').action,undefined);
  assert.equal(terminalCommand('open __proto__').action,undefined);
+});
+
+test('DPDP is featured and assistant project lookups remain correct after reordering',()=>{
+  const project=projects[0];
+  assert.equal(project.id,'dpdp-compliance-checker');
+  assert.equal(project.link,'https://github.com/lakshyadevjani/dpdp-compliance-checker');
+  assert.equal(project.demoLink,'https://dpdp-compliance-checker.onrender.com/');
+  assert.match(project.sourceNote,/capstone/i);
+  assert.match(terminalCommand('projects').text,/DPDP Act 2023/);
+  assert.equal(askJessy('Explain DPDP').project,project.id);
+  assert.match(askJessy('Explain SIEM').text,/Scapy/);
+  assert.match(askJessy('Explain RSA').text,/RSA-OAEP/);
+  assert.match(askJessy('Explain Jessy').text,/n8n/);
 });

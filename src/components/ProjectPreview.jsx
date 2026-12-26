@@ -1,6 +1,12 @@
 import './project-preview.css';
 
 const previews = {
+  dpdp: {
+    name: 'DPDP Policy Review',
+    mark: 'DPDP',
+    summary: 'PRIVACY POLICY EVIDENCE',
+    steps: ['Policy document', '16 review topics', 'Evidence report'],
+  },
   hitl: {
     name: 'AI Supervisor',
     mark: 'HITL',

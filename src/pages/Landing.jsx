@@ -6,8 +6,9 @@ import { commands, terminalCommand } from '../os/model';
 import './landing.css';
 
 const external = { target: '_blank', rel: 'noreferrer' };
-const featuredIds = ['siem-security-monitoring', 'rsa-encryption-app', 'human-in-the-loop-ai-supervisor', 'jessy-ai-assistant'];
+const featuredIds = ['dpdp-compliance-checker', 'siem-security-monitoring', 'rsa-encryption-app', 'human-in-the-loop-ai-supervisor'];
 const featured = {
+  'dpdp-compliance-checker': ['DPDP Act 2023 policy review', 'AI-assisted review of privacy policies across 16 DPDP topics, with evidence reports and a tested, password-protected deployment.', 'FastAPI · MiniLM · React · Docker'],
   'siem-security-monitoring': ['AI-driven SIEM', 'Collecting network and system telemetry, with AI-assisted log analysis in a live dashboard.', 'Python · Flask · Scapy · Docker'],
   'rsa-encryption-app': ['Browser-based RSA encryption', 'Encrypting and decrypting text with RSA-OAEP using the Web Crypto API.', 'JavaScript · Web Crypto · Node.js'],
   'human-in-the-loop-ai-supervisor': ['Human-in-the-loop AI supervisor', 'Escalating uncertain voice-assistant requests to a human, then feeding answers back into the knowledge base.', 'Python · LiveKit · Flask'],
@@ -20,7 +21,7 @@ const orderedProjects = [
 
 const initialLines = [
   { command: 'whoami', text: siteConfig.name + '\nCybersecurity · AI · Software engineering' },
-  { command: 'ls projects/', text: 'ai-driven-siem/    rsa-encryption/\njessy/             ai-supervisor/' },
+  { command: 'ls projects/', text: 'dpdp-checker/      ai-driven-siem/\nrsa-encryption/    ai-supervisor/' },
   { command: 'help', text: 'projects  skills  about  contact  clear\nTry any command below.' },
 ];
 function HomeTerminal() {
@@ -104,6 +105,7 @@ function ProjectDetails({ selected, close }) {
       {selected.sourceNote && <p>{selected.sourceNote}</p>}
       {selected.attribution && <p>Source credit: <a href={selected.attribution.url} {...external}>{selected.attribution.label}</a></p>}
       {selected.link && <a href={selected.link} {...external}>View repository ↗</a>}
+      {selected.demoLink && <div className="detail-app"><a href={selected.demoLink} {...external}>Open hosted demo (sign-in required) ↗</a></div>}
       <div className="detail-app"><Link to={'/workspace?app=projects&project='+encodeURIComponent(selected.id)}>Open in Project Explorer ↗</Link></div>
     </>}
   </dialog>;

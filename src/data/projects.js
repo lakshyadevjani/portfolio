@@ -9,6 +9,18 @@ export const projectCategories = [
 
 export const projects = [
   {
+    id: 'dpdp-compliance-checker',
+    title: 'DPDP Act 2023 Policy Review',
+    category: 'Cyber + AI',
+    date: 'Dec 2026',
+    preview: 'dpdp',
+    link: 'https://github.com/lakshyadevjani/dpdp-compliance-checker',
+    demoLink: 'https://dpdp-compliance-checker.onrender.com/',
+    tech: ['Python', 'FastAPI', 'React', 'MiniLM', 'ONNX Runtime', 'SQLite', 'Docker', 'GitHub Actions'],
+    desc: 'An independently maintained release of a capstone-based privacy policy review tool. A CPU-optimized MiniLM model matches policy text against 16 DPDP Act review topics, with contextual obligations handled separately. Includes evidence excerpts, heuristic scoring, password-protected access, PDF evidence reports, bounded history and Docker-based deployment. All 21 backend tests and the real-model container smoke test passed.',
+    sourceNote: 'Capstone-based independent release. Source provenance is documented in the repository. The hosted demo requires sign-in and accepts public or synthetic TXT/PDF files only; URL retrieval is available locally. The score is a review aid, not a legal certification.',
+  },
+  {
     id: 'siem-security-monitoring',
     title: 'AI-Driven SIEM & Security Monitoring Platform',
     category: 'Cyber + AI',

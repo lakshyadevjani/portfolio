@@ -61,6 +61,7 @@ export default function Projects() {
                 <div className="project-description">
                   <p>{project.desc}</p>
                   {project.sourceNote && <p className="project-source-note">{project.sourceNote}</p>}
+                  {project.demoLink && <p className="project-source-note"><a href={project.demoLink} target="_blank" rel="noreferrer">Open hosted demo (sign-in required) ↗</a></p>}
                   {project.attribution && <p className="project-source-note">Source credit: <a href={project.attribution.url} target="_blank" rel="noreferrer">{project.attribution.label}</a></p>}
                   <div className="project-tags-row">
                     <div className="project-tags">
