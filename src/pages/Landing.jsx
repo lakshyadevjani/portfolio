@@ -9,7 +9,7 @@ const external = { target: '_blank', rel: 'noreferrer' };
 const featuredIds = ['dpdp-compliance-checker', 'siem-security-monitoring', 'rsa-encryption-app', 'human-in-the-loop-ai-supervisor'];
 const featured = {
   'dpdp-compliance-checker': ['DPDP Act 2023 policy review', 'AI-assisted review of privacy policies across 16 DPDP topics, with evidence reports and a tested, password-protected deployment.', 'FastAPI · MiniLM · React · Docker'],
-  'siem-security-monitoring': ['AI-driven SIEM', 'Collecting network and system telemetry, with AI-assisted log analysis in a live dashboard.', 'Python · Flask · Scapy · Docker'],
+  'siem-security-monitoring': ['AI-driven SIEM', 'Investigating synthetic security incidents with evidence-linked alerts, analyst triage and optional local monitoring.', 'Python · Flask · Scapy · Docker'],
   'rsa-encryption-app': ['Browser-based RSA encryption', 'Encrypting and decrypting text with RSA-OAEP using the Web Crypto API.', 'JavaScript · Web Crypto · Node.js'],
   'human-in-the-loop-ai-supervisor': ['Human-in-the-loop AI supervisor', 'Escalating uncertain voice-assistant requests to a human, then feeding answers back into the knowledge base.', 'Python · LiveKit · Flask'],
   'jessy-ai-assistant': ['JESSY personal assistant', 'A containerized assistant with voice input, workflow automation and encrypted local data.', 'Express · n8n · React · Docker'],
@@ -160,7 +160,7 @@ export default function Landing() {
         <div className="section-grid">
           <div><p>Short technical notes based on my projects. Explore the source code to see the implementations.</p><a className="outline-link" href={siteConfig.githubUrl} {...external}>Browse GitHub ↗</a></div>
           <div className="notes-list">
-            <details><summary>From packet metadata to security alerts</summary><p>My SIEM prototype combines Scapy network data and host metrics with a live dashboard. The project explores how analysts can turn those signals into useful decisions.</p></details>
+            <details><summary>From packet metadata to security alerts</summary><p>My SIEM lab correlates fictional failed logins, a subsequent successful login and unusual port activity into three reviewable incidents. A separate local mode collects host metrics and optional packet metadata. I keep the synthetic investigation and real telemetry separate.</p></details>
             <details><summary>What browser-based RSA does and doesn't protect</summary><p>The RSA project uses OAEP with SHA-256 in the browser, with key generation and import. Key management and authentication are important considerations.</p></details>
             <details><summary>When an AI assistant needs a human</summary><p>My supervisor prototype escalates uncertain requests and saves a human response in the knowledge base for future calls.</p></details>
           </div>
