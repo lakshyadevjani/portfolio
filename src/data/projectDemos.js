@@ -8,7 +8,7 @@ export const projectDemos=Object.freeze({
  'financial-fraud-detection':{label:'Open hosted fraud review',href:'https://lakshya-fraud-review.onrender.com/',external:true},
  'digital-twin-water-pipeline':{label:'Try wheat field simulation',href:'/demo/digital-twin-water-pipeline'},
  'calmsense-iot-stress-checker':{label:'Try signal simulation',href:'/demo/calmsense-iot-stress-checker'},
- 'ai-spam-detection':{label:'Try message classification',href:'/demo/ai-spam-detection'},
+ 'ai-spam-detection':{label:'Open hosted message review',href:'https://lakshya-spam-review.onrender.com/',external:true},
  'human-in-the-loop-ai-supervisor':{label:'Try supervisor workflow',href:'/demo/human-in-the-loop-ai-supervisor'},
  'lakshyaos-portfolio':{label:'Launch LakshyaOS workspace',href:'/workspace'}
 });

@@ -118,9 +118,10 @@ export const projects = [
     date: 'Dec 2026',
     image: '/images/projects/spam-review.png',
     link: 'https://github.com/lakshyadevjani/Spam-Detection-Review-Lab',
+    demoLink: 'https://lakshya-spam-review.onrender.com/',
     tech: ['Python', 'Flask', 'Scikit-learn', 'XGBoost', 'TF-IDF'],
-    desc: 'A five-classifier weighted-vote spam review dashboard with independent phishing-related lexical cues, individual model votes, single-message and batch analysis, and metadata-only CSV exports. TF-IDF is fit on training data; validation balanced accuracy sets the ensemble weights, and entire message families are held out for test evaluation. Nine regression tests and desktop/mobile browser checks passed.',
-    sourceNote: 'Synthetic evaluation: 360 fictional messages in 60 families; on 72 held-out messages, 90.3% accuracy, 80.6% spam recall, seven missed spam examples. A separate 12-message fictional challenge scored 75% accuracy. Vote strength is not a probability or phishing verdict. No legacy raw messages or serialized model binaries are included in the clean public educational copy.',
+    desc: 'A five-classifier weighted-vote spam review dashboard with independent phishing-related lexical cues, individual model votes, single-message and batch analysis, and metadata-only CSV exports. TF-IDF is fit on training data; validation balanced accuracy sets the ensemble weights, and entire message families are held out for test evaluation. The hosted Flask application runs the original five Python classifiers on 24 preset fictional examples, supports sample-batch analysis and metadata-only export, and rejects private uploads. The local app retains custom message and CSV functionality. Fifteen regression tests passed.',
+    sourceNote: 'Synthetic evaluation: 360 fictional messages in 60 families; on 72 held-out messages, 90.3% accuracy, 80.6% spam recall, seven missed spam examples. A separate 12-message fictional challenge scored 75% accuracy. Vote strength is not a probability or phishing verdict. No legacy raw messages or serialized model binaries are included in the clean public educational copy. Public inference is bounded and uses fictional examples only.',
     attribution: { label: 'Original Spam-Detector-AI project by adamspd', url: 'https://github.com/adamspd/spam-detection-project' },
   },
   {
