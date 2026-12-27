@@ -107,3 +107,11 @@ test('JESSY lab links to clean public source and makes external integration limi
  assert.equal(askJessy('Explain JESSY').project,project.id);
  assert.match(askJessy('Explain JESSY').text,/separate configuration and testing/);
 });
+
+test('CalmSense links to clean public source and identifies simulation provenance',()=>{
+ const project=projects.find(p=>p.id==='calmsense-iot-stress-checker');
+ assert.equal(project.link,'https://github.com/lakshyadevjani/CalmSense-IoT-Lab');
+ assert.match(project.desc,/original weighted stress index/);
+ assert.match(project.sourceNote,/no physical sensors or clinical diagnosis/);
+ assert.equal(askJessy('Explain CalmSense').project,project.id);
+});

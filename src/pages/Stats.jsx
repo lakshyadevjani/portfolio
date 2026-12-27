@@ -10,7 +10,7 @@ const fallbackRepos = [
   { name: 'JESSY-Assistant-Lab', html_url: 'https://github.com/lakshyadevjani/JESSY-Assistant-Lab', language: 'JavaScript' },
   { name: 'rsa-encryption-project', html_url: 'https://github.com/lakshyadevjani/rsa-encryption-project', language: 'JavaScript' },
   { name: 'digital-twin-water-pipeline-monitoring', html_url: 'https://github.com/lakshyadevjani/digital-twin-water-pipeline-monitoring', language: 'HTML' },
-  { name: 'iot-stress-anxiety-checker', html_url: 'https://github.com/lakshyadevjani/iot-stress-anxiety-checker', language: 'HTML' },
+  { name: 'CalmSense-IoT-Lab', html_url: 'https://github.com/lakshyadevjani/CalmSense-IoT-Lab', language: 'JavaScript' },
   { name: 'threat', html_url: 'https://github.com/lakshyadevjani/threat', language: 'JavaScript' },
   { name: 'spam-detection', html_url: 'https://github.com/lakshyadevjani/spam-detection', language: 'Python' },
   { name: 'portfolio', html_url: 'https://github.com/lakshyadevjani/portfolio', language: 'JavaScript' },

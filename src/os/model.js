@@ -63,6 +63,8 @@ export function askJessy(question) {
     ? projects.find(p=>p.id==='threat-detection-dashboard')
     : /financial fraud|fraud detection|fraud review|transaction review|banking ledger/.test(q)
     ? projects.find(p=>p.id==='financial-fraud-detection')
+    : /calmsense|wellness signal|stress index|stress checker|anxiety checker|skin conductance/.test(q)
+    ? projects.find(p=>p.id==='calmsense-iot-stress-checker')
     : /human[- ]in[- ]the[- ]loop|hitl|ai supervisor|voice supervisor|livekit/.test(q)
     ? projects.find(p=>p.id==='human-in-the-loop-ai-supervisor')
     : /vulnscan|dependency vulnerab|dependency scanner/.test(q)
