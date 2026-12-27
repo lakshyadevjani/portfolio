@@ -11,13 +11,15 @@ import {generateRsaKeyPair,encryptDirect,decryptDirect,encryptHybrid,decryptHybr
 const data=name=>JSON.parse(readFileSync(new URL('../src/labs/data/'+name+'.json',import.meta.url),'utf8'));
 test('project demos are explicit, unique, and never fall back to SIEM',()=>{
  const local=Object.entries(projectDemos).filter(([,v])=>v.href.startsWith('/demo/'));
- assert.equal(local.length,8);assert.equal(new Set(local.map(([,v])=>v.href)).size,8);
+ assert.equal(local.length,7);assert.equal(new Set(local.map(([,v])=>v.href)).size,7);
  for(const [id,v] of local){assert.equal(v.href,'/demo/'+id);assert.ok(projects.find(p=>p.id===id));}
  assert.equal(getProjectDemo('vulnscan-dependency-scanner'),null);
  assert.equal(getProjectDemo('constructor'),null);
  assert.equal(getProjectDemo('dpdp-compliance-checker').href,projects.find(p=>p.id==='dpdp-compliance-checker').demoLink);
  assert.equal(getProjectDemo('siem-security-monitoring').href,projects.find(p=>p.id==='siem-security-monitoring').demoLink);
  assert.equal(getProjectDemo('siem-security-monitoring').external,true);
+ assert.equal(getProjectDemo('threat-detection-dashboard').href,projects.find(p=>p.id==='threat-detection-dashboard').demoLink);
+ assert.equal(getProjectDemo('threat-detection-dashboard').external,true);
  assert.equal(getProjectDemo('lakshyaos-portfolio').href,'/workspace');
 });
 test('real Web Crypto classic and hybrid round trips',async()=>{

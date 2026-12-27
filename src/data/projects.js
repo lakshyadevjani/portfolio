@@ -61,9 +61,10 @@ export const projects = [
     date: 'May 2025 – Dec 2026',
     image: '/images/projects/threat-review.png',
     link: 'https://github.com/lakshyadevjani/Threat-Detection-Lab',
+    demoLink: 'https://lakshya-threat-detection.onrender.com/',
     tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'MITRE ATT&CK'],
-    desc: 'A security operations investigation lab that ingests authorized log text, matches evidence-based detection rules, and correlates repeated authentication failures by source and time window. An authenticated Express/MongoDB API persists events and analyst review history; a React dashboard supports severity and status filters, evidence review, related source timelines and optimistic review updates. A separate browser-only demo uses 16 reproducible fictional events.',
-    sourceNote: 'Rule matches and ATT&CK mappings are investigation hypotheses, not proof of attack. Synthetic regression fixtures and integration checks are not real-world accuracy measurements. Public source excludes the legacy history; the screenshot contains only fictional events.',
+    desc: 'A security operations investigation lab that ingests authorized log text, matches evidence-based detection rules, and correlates repeated authentication failures by source and time window. An authenticated Express/MongoDB API persists events and analyst review history; a React dashboard supports severity and status filters, evidence review, related source timelines and optimistic review updates. The hosted React/Express application uses the same server-side rules with 16 reproducible fictional events, preset event submission, and isolated guest review history.',
+    sourceNote: 'Rule matches and ATT&CK mappings are investigation hypotheses, not proof of attack. Synthetic regression fixtures and integration checks are not real-world accuracy measurements. The public hosted instance accepts fictional exercises only, stores guest data temporarily in memory, and never exposes private logs or the local MongoDB database. Public source excludes the legacy history; the screenshot contains only fictional events.',
   },
   {
     id: 'financial-fraud-detection',
