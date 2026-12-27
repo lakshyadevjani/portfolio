@@ -3,7 +3,7 @@ export const projectDemos=Object.freeze({
  'dpdp-compliance-checker':{label:'Open hosted demo (sign-in required)',href:'https://dpdp-compliance-checker.onrender.com/',external:true},
  'siem-security-monitoring':{label:'Open hosted SIEM dashboard',href:'https://lakshya-siem-lab.onrender.com/',external:true},
  'jessy-ai-assistant':{label:'Open hosted healthcare assistant',href:'https://lakshya-jessy-health.onrender.com/',external:true},
- 'rsa-encryption-app':{label:'Try encryption & decryption',href:'/demo/rsa-encryption-app'},
+ 'rsa-encryption-app':{label:'Open hosted encryption lab',href:'https://lakshya-rsa-crypto.onrender.com/',external:true},
  'threat-detection-dashboard':{label:'Open hosted threat dashboard',href:'https://lakshya-threat-detection.onrender.com/',external:true},
  'financial-fraud-detection':{label:'Open hosted fraud review',href:'https://lakshya-fraud-review.onrender.com/',external:true},
  'digital-twin-water-pipeline':{label:'Try wheat field simulation',href:'/demo/digital-twin-water-pipeline'},

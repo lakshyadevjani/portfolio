@@ -51,9 +51,10 @@ export const projects = [
     date: 'Jan – Dec 2026',
     image: '/images/projects/rsa-review.png',
     link: 'https://github.com/lakshyadevjani/rsa-encryption-project',
+    demoLink: 'https://lakshya-rsa-crypto.onrender.com/',
     tech: ['Web Crypto API', 'RSA-OAEP / SHA-256', 'AES-256-GCM', 'JWE Compact', 'Node.js', 'Express.js'],
-    desc: 'A browser-first cryptography lab that preserves classic RSA-OAEP encryption and adds a restricted JWE Compact mode using RSA-OAEP-256 and AES-256-GCM for larger messages. Supports RSA key generation, PEM and legacy Base64 key import, explicit private-key export, SHA-256 public-key fingerprints and metadata-only operation history. Cryptographic operations were tested against independent Node.js implementations.',
-    sourceNote: 'Keys and messages are processed in-browser; no crypto API or persistent key vault. The optional Express session gate is localhost-only and educational. Private-key exports are unencrypted; this is not independently audited production software.',
+    desc: 'A browser-first cryptography lab that preserves classic RSA-OAEP encryption and adds a restricted JWE Compact mode using RSA-OAEP-256 and AES-256-GCM for larger messages. Supports RSA key generation, PEM and legacy Base64 key import, explicit private-key export, SHA-256 public-key fingerprints and metadata-only operation history. The standalone HTTPS application performs real Web Crypto operations directly in the browser; cryptographic operations were tested against independent Node.js implementations. Thirteen regression tests passed.',
+    sourceNote: 'Keys and messages are processed in-browser; no crypto API or persistent key vault. The static hosting configuration publishes only the browser assets and restricts outbound connections. The optional Express session gate is localhost-only and educational. Private-key exports are unencrypted; this is not independently audited production software.',
   },
   {
     id: 'threat-detection-dashboard',
