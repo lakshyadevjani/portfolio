@@ -9,7 +9,7 @@ export const projectDemos=Object.freeze({
  'digital-twin-water-pipeline':{label:'Try wheat field simulation',href:'/demo/digital-twin-water-pipeline'},
  'calmsense-iot-stress-checker':{label:'Try signal simulation',href:'/demo/calmsense-iot-stress-checker'},
  'ai-spam-detection':{label:'Open hosted message review',href:'https://lakshya-spam-review.onrender.com/',external:true},
- 'human-in-the-loop-ai-supervisor':{label:'Try supervisor workflow',href:'/demo/human-in-the-loop-ai-supervisor'},
+ 'human-in-the-loop-ai-supervisor':{label:'Open hosted supervisor workflow',href:'https://lakshya-ai-supervisor.onrender.com/',external:true},
  'lakshyaos-portfolio':{label:'Launch LakshyaOS workspace',href:'/workspace'}
 });
 export function getProjectDemo(id){return Object.hasOwn(projectDemos,id)?projectDemos[id]:null;}

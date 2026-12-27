@@ -143,7 +143,9 @@ export const projects = [
     date: 'Dec 2026',
     preview: 'hitl',
     link: 'https://github.com/lakshyadevjani/human-in-the-loop-ai-supervisor',
+    demoLink: 'https://lakshya-ai-supervisor.onrender.com/',
     tech: ['Python', 'LiveKit', 'Groq API', 'Flask', 'SQLite', 'FFmpeg'],
-    desc: 'A voice-AI customer support prototype for a salon use case. The agent handles routine questions through a knowledge base and escalates uncertain requests to a human supervisor through a Flask dashboard. Supervisor responses are stored in SQLite, added to the knowledge base and delivered during active LiveKit calls when available. Uses Groq for speech and language processing and FFmpeg for audio handling.',
+    desc: 'A voice-AI customer support prototype for a salon use case. The agent handles routine questions through a knowledge base and escalates uncertain requests to a human supervisor through a Flask dashboard. Supervisor responses are stored in SQLite, added to the knowledge base and delivered during active LiveKit calls when available. Uses Groq for speech and language processing and FFmpeg for audio handling. The hosted Flask application runs the shared SQLite knowledge lookup, escalation, atomic supervisor approval and learning workflow with fixed fictional salon questions. Six automated tests cover database and public/private API protections.',
+    sourceNote: 'Public text lab with isolated temporary guest databases, fixed fictional inputs and callback previews only. No live AI, voice calls, customer data or SMS are involved; the original optional local voice integration requires separate credentials and end-to-end provider testing. Free hosting may take time to wake up.',
   },
 ];
