@@ -5,7 +5,7 @@ export const projectDemos=Object.freeze({
  'jessy-ai-assistant':{label:'Try healthcare assistant',href:'/demo/jessy-ai-assistant'},
  'rsa-encryption-app':{label:'Try encryption & decryption',href:'/demo/rsa-encryption-app'},
  'threat-detection-dashboard':{label:'Open hosted threat dashboard',href:'https://lakshya-threat-detection.onrender.com/',external:true},
- 'financial-fraud-detection':{label:'Try transaction review',href:'/demo/financial-fraud-detection'},
+ 'financial-fraud-detection':{label:'Open hosted fraud review',href:'https://lakshya-fraud-review.onrender.com/',external:true},
  'digital-twin-water-pipeline':{label:'Try wheat field simulation',href:'/demo/digital-twin-water-pipeline'},
  'calmsense-iot-stress-checker':{label:'Try signal simulation',href:'/demo/calmsense-iot-stress-checker'},
  'ai-spam-detection':{label:'Try message classification',href:'/demo/ai-spam-detection'},
