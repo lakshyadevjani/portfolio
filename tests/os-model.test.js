@@ -115,3 +115,13 @@ test('CalmSense links to clean public source and identifies simulation provenanc
  assert.match(project.sourceNote,/no physical sensors or clinical diagnosis/);
  assert.equal(askJessy('Explain CalmSense').project,project.id);
 });
+
+test('RSA lab preserves classic format, links to original public repo and describes its actual boundaries',()=>{
+ const project=projects.find(p=>p.id==='rsa-encryption-app');
+ assert.equal(project.link,'https://github.com/lakshyadevjani/rsa-encryption-project');
+ assert.match(project.desc,/classic RSA-OAEP/);
+ assert.match(project.desc,/AES-256-GCM/);
+ assert.match(project.sourceNote,/localhost-only/);
+ assert.equal(askJessy('Explain RSA encryption').project,project.id);
+ assert.match(askJessy('Explain RSA encryption').text,/unencrypted/);
+});

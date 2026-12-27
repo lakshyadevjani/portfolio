@@ -77,7 +77,7 @@ export function askJessy(question) {
   if (project) return {text:project.desc+(project.sourceNote?' '+project.sourceNote:'')+(project.attribution?' Source credit: '+project.attribution.label+'.':''),open:'projects',project:project.id};
   if (/siem|monitoring|scapy/.test(q))return {text:projects.find(p=>p.id==='siem-security-monitoring').desc,open:'soc'};
   if (/jessy|assistant|action review|n8n/.test(q)){const p=projects.find(p=>p.id==='jessy-ai-assistant');return {text:p.desc+' '+p.sourceNote,open:'projects',project:p.id};}
-  if (/rsa|encrypt|cryptograph/.test(q))return {text:projects.find(p=>p.id==='rsa-encryption-app').desc,open:'projects'};
+  if (/rsa|encrypt|cryptograph|jwe|aes-gcm/.test(q)){const p=projects.find(p=>p.id==='rsa-encryption-app');return {text:p.desc+' '+p.sourceNote,open:'projects',project:p.id};}
   if (/project|work|portfolio/.test(q)) return {text:'Lakshya has '+projects.length+' featured projects:\n'+projectList(),open:'projects'};
   if (/certif|cisco/.test(q)) return {text:certifications.map(c=>c.code+' · '+c.name).join('\n'),open:'career'};
   if (/bug|research|vapt|security|interview|hire/.test(q))return {text:securityPractice.map(s=>s.title+': '+s.summary).join('\n\n'),open:'career'};
