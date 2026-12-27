@@ -57,3 +57,22 @@ test('all five exported spam classifiers match Python votes on every ASCII fixtu
  for(const c of cases){const out=classify(c.text);assert.deepEqual(out.votes,c.votes,c.text);assert.ok(Math.abs(out.score-c.score)<1e-9);}
  assert.equal(validSpamText(''),false);assert.equal(validSpamText('café'),false);
 });
+
+test('SIEM six-rule engine and 36-case evaluation match Python event evidence and metrics',async()=>{
+ const {normalizeBatch,mergeEvents,evaluateCases}=await import('../src/labs/siem-engine.js');
+ const cases=data('siem-evaluation-cases'),reference=data('siem-evaluation-parity');
+ const signature=({rule,severity,timestamp,source,target,evidence,attack})=>({rule,severity,timestamp,source,target,evidence,attack});
+ assert.deepEqual(evaluateCases(cases),reference.report);
+ for(const c of cases)assert.deepEqual(siemDetect(normalizeBatch(c.events)).map(signature),reference.cases[c.id],c.id);
+ const seed=data('siem-events'),extra=normalizeBatch(data('siem-additional-events')),merged=mergeEvents(seed,extra);
+ assert.equal(merged.events.length,33);
+ assert.deepEqual(siemDetect(merged.events).map(signature),reference.extended);
+ assert.equal(mergeEvents(merged.events,extra).duplicates,14);
+ assert.throws(()=>mergeEvents(merged.events,[{...extra[0],target:'conflict@demo'}]),/Conflicting/);
+ assert.throws(()=>mergeEvents(merged.events,[{...extra[0],id:'late'}]),/Late/);
+});
+test('SIEM JSON/JSONL ingestion rejects private IPs and arbitrary raw message fields',async()=>{
+ const {parseBatch}=await import('../src/labs/siem-engine.js'),extra=data('siem-additional-events');
+ assert.deepEqual(parseBatch(JSON.stringify(extra)),parseBatch(extra.map(e=>JSON.stringify(e)).join('\n')));
+ for(const change of [{src:'10.0.0.1'},{src:'192.0.2.1\n'},{timestamp:'2026-02-30T09:00:00Z'},{message:'raw sensitive content'},{kind:['auth_failed']},{port:true}])assert.throws(()=>parseBatch(JSON.stringify([{...extra[0],...change}])));
+});

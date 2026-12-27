@@ -7,7 +7,7 @@ import './labs.css';
 import JessyHealthDemo from './JessyHealthDemo';
 
 const demoViews={
- 'siem-security-monitoring':{View:SiemDemo,subtitle:'Replay fictional network and authentication events; investigate ATT&CK hypotheses, review evidence and export an incident report.',mode:'Rule-based replay'},
+ 'siem-security-monitoring':{View:SiemDemo,subtitle:'Replay or ingest fictional authentication and network metadata; correlate six rules, investigate evidence and evaluate detection errors.',mode:'Rule-based correlation'},
  'rsa-encryption-app':{View:RsaDemo,subtitle:'Generate real RSA keys and encrypt and decrypt messages using the browser Web Crypto API.',mode:'Real browser cryptography'},
  'threat-detection-dashboard':{View:ThreatDemo,subtitle:'Classify synthetic logs using the original detection rules and review related alerts.',mode:'Interactive rules'},
  'financial-fraud-detection':{View:FraudDemo,subtitle:'Score fictional transactions using the published model and review past-only evidence.',mode:'Trained model · local'},

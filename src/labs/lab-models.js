@@ -11,33 +11,7 @@ export function fraudAnalyze(rows,model){
   return result;
  });
 }
-export const siemAttack = Object.freeze({
- 'AUTH-001': {id:'T1110.001',name:'Password Guessing',url:'https://attack.mitre.org/techniques/T1110/001/'},
- 'AUTH-002': {id:'T1078',name:'Valid Accounts',url:'https://attack.mitre.org/techniques/T1078/'},
- 'NET-001': {id:'T1046',name:'Network Service Discovery',url:'https://attack.mitre.org/techniques/T1046/'}
-});
-export function siemDetect(events){
- const failures=new Map(),connections=new Map(),alerted=new Set(),results=[];
- const sorted=[...events].sort((a,b)=>Date.parse(a.timestamp)-Date.parse(b.timestamp)||a.id.localeCompare(b.id));
- const add=(rule,severity,title,key,event,evidence,recommendation)=>{
-  if(alerted.has(rule+key))return;alerted.add(rule+key);
-  results.push({id:rule+':'+event.id,rule,severity,title,source:event.src,target:event.target,evidence:evidence.map(e=>e.id),recommendation,timestamp:event.timestamp,attack:siemAttack[rule]});
- };
- for(const e of sorted){
-  const now=Date.parse(e.timestamp),key=JSON.stringify([e.src,e.target]);
-  if(e.kind==='auth_failed'||e.kind==='auth_success'){
-   const q=(failures.get(key)||[]).filter(x=>now-Date.parse(x.timestamp)<=60000);
-   if(e.kind==='auth_failed'){q.push(e);if(q.length>=5)add('AUTH-001','High','Repeated authentication failures',key,e,q,'Verify the account owner and source; review MFA and authentication logs.');}
-   else if(q.length>=5)add('AUTH-002','High','Successful login after repeated failures',key,e,[...q,e],'Confirm whether the login was authorized; review session and account activity.');
-   failures.set(key,q);
-  }else if(e.kind==='connection'){
-   const q=(connections.get(key)||[]).filter(x=>now-Date.parse(x.timestamp)<=60000);q.push(e);
-   if(new Set(q.map(x=>x.port)).size>=8)add('NET-001','Medium','Multiple destination ports contacted',key,e,q,'Confirm approved scanning or troubleshooting; review related network logs.');
-   connections.set(key,q);
-  }
- }
- return results;
-}
+export {siemAttack,siemDetect} from './siem-engine.js';
 export function scoreRange(v,lo,hi,failLo,failHi){
  if(v>=lo&&v<=hi)return 100;
  if(v<=failLo||v>=failHi)return 0;

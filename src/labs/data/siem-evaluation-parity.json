@@ -1,0 +1,1080 @@
+{
+  "report": {
+    "schema": "siem-synthetic-evaluation-v1",
+    "unit": "independent scenario: any candidate alert",
+    "warning": "Curated synthetic exercise; not an estimate of production accuracy.",
+    "metrics": {
+      "tp": 12,
+      "fp": 6,
+      "tn": 12,
+      "fn": 6,
+      "count": 36,
+      "accuracy": 0.6666666666666666,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666,
+      "false_positive_rate": 0.3333333333333333
+    },
+    "event_count": 172,
+    "by_focus_rule": {
+      "AUTH-001": {
+        "tp": 2,
+        "fp": 1,
+        "tn": 2,
+        "fn": 1,
+        "count": 6,
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "false_positive_rate": 0.3333333333333333
+      },
+      "AUTH-002": {
+        "tp": 2,
+        "fp": 1,
+        "tn": 2,
+        "fn": 1,
+        "count": 6,
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "false_positive_rate": 0.3333333333333333
+      },
+      "NET-001": {
+        "tp": 2,
+        "fp": 1,
+        "tn": 2,
+        "fn": 1,
+        "count": 6,
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "false_positive_rate": 0.3333333333333333
+      },
+      "AUTH-003": {
+        "tp": 2,
+        "fp": 1,
+        "tn": 2,
+        "fn": 1,
+        "count": 6,
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "false_positive_rate": 0.3333333333333333
+      },
+      "AUTH-004": {
+        "tp": 2,
+        "fp": 1,
+        "tn": 2,
+        "fn": 1,
+        "count": 6,
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "false_positive_rate": 0.3333333333333333
+      },
+      "NET-002": {
+        "tp": 2,
+        "fp": 1,
+        "tn": 2,
+        "fn": 1,
+        "count": 6,
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "false_positive_rate": 0.3333333333333333
+      }
+    },
+    "results": [
+      {
+        "id": "CASE-01",
+        "focus_rule": "AUTH-001",
+        "description": "Repeated credential guessing candidate (compact)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "AUTH-001"
+        ],
+        "outcome": "TP",
+        "event_count": 5
+      },
+      {
+        "id": "CASE-02",
+        "focus_rule": "AUTH-001",
+        "description": "Repeated credential guessing candidate (more observations)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "AUTH-001"
+        ],
+        "outcome": "TP",
+        "event_count": 7
+      },
+      {
+        "id": "CASE-03",
+        "focus_rule": "AUTH-001",
+        "description": "Repeated credential guessing candidate (sparse/incomplete telemetry)",
+        "expected_suspicious": true,
+        "alerted": false,
+        "rules": [],
+        "outcome": "FN",
+        "event_count": 3
+      },
+      {
+        "id": "CASE-04",
+        "focus_rule": "AUTH-001",
+        "description": "Approved test account verification (similar pattern)",
+        "expected_suspicious": false,
+        "alerted": true,
+        "rules": [
+          "AUTH-001"
+        ],
+        "outcome": "FP",
+        "event_count": 5
+      },
+      {
+        "id": "CASE-05",
+        "focus_rule": "AUTH-001",
+        "description": "Routine isolated activity",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "outcome": "TN",
+        "event_count": 1
+      },
+      {
+        "id": "CASE-06",
+        "focus_rule": "AUTH-001",
+        "description": "Routine repeated activity spaced over time",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "outcome": "TN",
+        "event_count": 5
+      },
+      {
+        "id": "CASE-07",
+        "focus_rule": "AUTH-002",
+        "description": "Simulated account misuse after failures (compact)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "AUTH-001",
+          "AUTH-002"
+        ],
+        "outcome": "TP",
+        "event_count": 6
+      },
+      {
+        "id": "CASE-08",
+        "focus_rule": "AUTH-002",
+        "description": "Simulated account misuse after failures (more observations)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "AUTH-001",
+          "AUTH-002"
+        ],
+        "outcome": "TP",
+        "event_count": 8
+      },
+      {
+        "id": "CASE-09",
+        "focus_rule": "AUTH-002",
+        "description": "Simulated account misuse after failures (sparse/incomplete telemetry)",
+        "expected_suspicious": true,
+        "alerted": false,
+        "rules": [],
+        "outcome": "FN",
+        "event_count": 4
+      },
+      {
+        "id": "CASE-10",
+        "focus_rule": "AUTH-002",
+        "description": "Owner mistypes password then signs in (similar pattern)",
+        "expected_suspicious": false,
+        "alerted": true,
+        "rules": [
+          "AUTH-001",
+          "AUTH-002"
+        ],
+        "outcome": "FP",
+        "event_count": 6
+      },
+      {
+        "id": "CASE-11",
+        "focus_rule": "AUTH-002",
+        "description": "Routine isolated activity",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "outcome": "TN",
+        "event_count": 2
+      },
+      {
+        "id": "CASE-12",
+        "focus_rule": "AUTH-002",
+        "description": "Routine repeated activity spaced over time",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "outcome": "TN",
+        "event_count": 6
+      },
+      {
+        "id": "CASE-13",
+        "focus_rule": "AUTH-003",
+        "description": "Simulated broad credential guesses across aliases (compact)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "AUTH-003"
+        ],
+        "outcome": "TP",
+        "event_count": 5
+      },
+      {
+        "id": "CASE-14",
+        "focus_rule": "AUTH-003",
+        "description": "Simulated broad credential guesses across aliases (more observations)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "AUTH-003"
+        ],
+        "outcome": "TP",
+        "event_count": 7
+      },
+      {
+        "id": "CASE-15",
+        "focus_rule": "AUTH-003",
+        "description": "Simulated broad credential guesses across aliases (sparse/incomplete telemetry)",
+        "expected_suspicious": true,
+        "alerted": false,
+        "rules": [],
+        "outcome": "FN",
+        "event_count": 3
+      },
+      {
+        "id": "CASE-16",
+        "focus_rule": "AUTH-003",
+        "description": "Shared client misconfiguration (similar pattern)",
+        "expected_suspicious": false,
+        "alerted": true,
+        "rules": [
+          "AUTH-003"
+        ],
+        "outcome": "FP",
+        "event_count": 5
+      },
+      {
+        "id": "CASE-17",
+        "focus_rule": "AUTH-003",
+        "description": "Routine isolated activity",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "outcome": "TN",
+        "event_count": 1
+      },
+      {
+        "id": "CASE-18",
+        "focus_rule": "AUTH-003",
+        "description": "Routine repeated activity spaced over time",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "outcome": "TN",
+        "event_count": 5
+      },
+      {
+        "id": "CASE-19",
+        "focus_rule": "AUTH-004",
+        "description": "Simulated distributed guesses against one alias (compact)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "AUTH-004"
+        ],
+        "outcome": "TP",
+        "event_count": 4
+      },
+      {
+        "id": "CASE-20",
+        "focus_rule": "AUTH-004",
+        "description": "Simulated distributed guesses against one alias (more observations)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "AUTH-004"
+        ],
+        "outcome": "TP",
+        "event_count": 6
+      },
+      {
+        "id": "CASE-21",
+        "focus_rule": "AUTH-004",
+        "description": "Simulated distributed guesses against one alias (sparse/incomplete telemetry)",
+        "expected_suspicious": true,
+        "alerted": false,
+        "rules": [],
+        "outcome": "FN",
+        "event_count": 2
+      },
+      {
+        "id": "CASE-22",
+        "focus_rule": "AUTH-004",
+        "description": "Approved distributed identity test (similar pattern)",
+        "expected_suspicious": false,
+        "alerted": true,
+        "rules": [
+          "AUTH-004"
+        ],
+        "outcome": "FP",
+        "event_count": 4
+      },
+      {
+        "id": "CASE-23",
+        "focus_rule": "AUTH-004",
+        "description": "Routine isolated activity",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "outcome": "TN",
+        "event_count": 1
+      },
+      {
+        "id": "CASE-24",
+        "focus_rule": "AUTH-004",
+        "description": "Routine repeated activity spaced over time",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "outcome": "TN",
+        "event_count": 4
+      },
+      {
+        "id": "CASE-25",
+        "focus_rule": "NET-001",
+        "description": "Simulated service enumeration on one host (compact)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "NET-001"
+        ],
+        "outcome": "TP",
+        "event_count": 8
+      },
+      {
+        "id": "CASE-26",
+        "focus_rule": "NET-001",
+        "description": "Simulated service enumeration on one host (more observations)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "NET-001"
+        ],
+        "outcome": "TP",
+        "event_count": 10
+      },
+      {
+        "id": "CASE-27",
+        "focus_rule": "NET-001",
+        "description": "Simulated service enumeration on one host (sparse/incomplete telemetry)",
+        "expected_suspicious": true,
+        "alerted": false,
+        "rules": [],
+        "outcome": "FN",
+        "event_count": 6
+      },
+      {
+        "id": "CASE-28",
+        "focus_rule": "NET-001",
+        "description": "Approved inventory scan (similar pattern)",
+        "expected_suspicious": false,
+        "alerted": true,
+        "rules": [
+          "NET-001"
+        ],
+        "outcome": "FP",
+        "event_count": 8
+      },
+      {
+        "id": "CASE-29",
+        "focus_rule": "NET-001",
+        "description": "Routine isolated activity",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "outcome": "TN",
+        "event_count": 1
+      },
+      {
+        "id": "CASE-30",
+        "focus_rule": "NET-001",
+        "description": "Routine repeated activity spaced over time",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "outcome": "TN",
+        "event_count": 8
+      },
+      {
+        "id": "CASE-31",
+        "focus_rule": "NET-002",
+        "description": "Simulated multi-host service discovery (compact)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "NET-002"
+        ],
+        "outcome": "TP",
+        "event_count": 5
+      },
+      {
+        "id": "CASE-32",
+        "focus_rule": "NET-002",
+        "description": "Simulated multi-host service discovery (more observations)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "NET-002"
+        ],
+        "outcome": "TP",
+        "event_count": 7
+      },
+      {
+        "id": "CASE-33",
+        "focus_rule": "NET-002",
+        "description": "Simulated multi-host service discovery (sparse/incomplete telemetry)",
+        "expected_suspicious": true,
+        "alerted": false,
+        "rules": [],
+        "outcome": "FN",
+        "event_count": 3
+      },
+      {
+        "id": "CASE-34",
+        "focus_rule": "NET-002",
+        "description": "Approved service availability check (similar pattern)",
+        "expected_suspicious": false,
+        "alerted": true,
+        "rules": [
+          "NET-002"
+        ],
+        "outcome": "FP",
+        "event_count": 5
+      },
+      {
+        "id": "CASE-35",
+        "focus_rule": "NET-002",
+        "description": "Routine isolated activity",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "outcome": "TN",
+        "event_count": 1
+      },
+      {
+        "id": "CASE-36",
+        "focus_rule": "NET-002",
+        "description": "Routine repeated activity spaced over time",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "outcome": "TN",
+        "event_count": 5
+      }
+    ]
+  },
+  "cases": {
+    "CASE-01": [
+      {
+        "rule": "AUTH-001",
+        "severity": "High",
+        "timestamp": "2026-01-02T12:00:12+00:00",
+        "source": "198.51.100.20",
+        "target": "user@demo",
+        "evidence": [
+          "CASE-01-001",
+          "CASE-01-002",
+          "CASE-01-003",
+          "CASE-01-004",
+          "CASE-01-005"
+        ],
+        "attack": {
+          "id": "T1110.001",
+          "name": "Password Guessing",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        }
+      }
+    ],
+    "CASE-02": [
+      {
+        "rule": "AUTH-001",
+        "severity": "High",
+        "timestamp": "2026-01-02T12:00:16+00:00",
+        "source": "198.51.100.20",
+        "target": "user@demo",
+        "evidence": [
+          "CASE-02-001",
+          "CASE-02-002",
+          "CASE-02-003",
+          "CASE-02-004",
+          "CASE-02-005"
+        ],
+        "attack": {
+          "id": "T1110.001",
+          "name": "Password Guessing",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        }
+      }
+    ],
+    "CASE-03": [],
+    "CASE-04": [
+      {
+        "rule": "AUTH-001",
+        "severity": "High",
+        "timestamp": "2026-01-02T12:00:12+00:00",
+        "source": "198.51.100.20",
+        "target": "user@demo",
+        "evidence": [
+          "CASE-04-001",
+          "CASE-04-002",
+          "CASE-04-003",
+          "CASE-04-004",
+          "CASE-04-005"
+        ],
+        "attack": {
+          "id": "T1110.001",
+          "name": "Password Guessing",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        }
+      }
+    ],
+    "CASE-05": [],
+    "CASE-06": [],
+    "CASE-07": [
+      {
+        "rule": "AUTH-001",
+        "severity": "High",
+        "timestamp": "2026-01-02T12:00:12+00:00",
+        "source": "198.51.100.20",
+        "target": "user@demo",
+        "evidence": [
+          "CASE-07-001",
+          "CASE-07-002",
+          "CASE-07-003",
+          "CASE-07-004",
+          "CASE-07-005"
+        ],
+        "attack": {
+          "id": "T1110.001",
+          "name": "Password Guessing",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        }
+      },
+      {
+        "rule": "AUTH-002",
+        "severity": "High",
+        "timestamp": "2026-01-02T12:00:15+00:00",
+        "source": "198.51.100.20",
+        "target": "user@demo",
+        "evidence": [
+          "CASE-07-001",
+          "CASE-07-002",
+          "CASE-07-003",
+          "CASE-07-004",
+          "CASE-07-005",
+          "CASE-07-006"
+        ],
+        "attack": {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "url": "https://attack.mitre.org/techniques/T1078/"
+        }
+      }
+    ],
+    "CASE-08": [
+      {
+        "rule": "AUTH-001",
+        "severity": "High",
+        "timestamp": "2026-01-02T12:00:16+00:00",
+        "source": "198.51.100.20",
+        "target": "user@demo",
+        "evidence": [
+          "CASE-08-001",
+          "CASE-08-002",
+          "CASE-08-003",
+          "CASE-08-004",
+          "CASE-08-005"
+        ],
+        "attack": {
+          "id": "T1110.001",
+          "name": "Password Guessing",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        }
+      },
+      {
+        "rule": "AUTH-002",
+        "severity": "High",
+        "timestamp": "2026-01-02T12:00:28+00:00",
+        "source": "198.51.100.20",
+        "target": "user@demo",
+        "evidence": [
+          "CASE-08-001",
+          "CASE-08-002",
+          "CASE-08-003",
+          "CASE-08-004",
+          "CASE-08-005",
+          "CASE-08-006",
+          "CASE-08-007",
+          "CASE-08-008"
+        ],
+        "attack": {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "url": "https://attack.mitre.org/techniques/T1078/"
+        }
+      }
+    ],
+    "CASE-09": [],
+    "CASE-10": [
+      {
+        "rule": "AUTH-001",
+        "severity": "High",
+        "timestamp": "2026-01-02T12:00:12+00:00",
+        "source": "198.51.100.20",
+        "target": "user@demo",
+        "evidence": [
+          "CASE-10-001",
+          "CASE-10-002",
+          "CASE-10-003",
+          "CASE-10-004",
+          "CASE-10-005"
+        ],
+        "attack": {
+          "id": "T1110.001",
+          "name": "Password Guessing",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        }
+      },
+      {
+        "rule": "AUTH-002",
+        "severity": "High",
+        "timestamp": "2026-01-02T12:00:15+00:00",
+        "source": "198.51.100.20",
+        "target": "user@demo",
+        "evidence": [
+          "CASE-10-001",
+          "CASE-10-002",
+          "CASE-10-003",
+          "CASE-10-004",
+          "CASE-10-005",
+          "CASE-10-006"
+        ],
+        "attack": {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "url": "https://attack.mitre.org/techniques/T1078/"
+        }
+      }
+    ],
+    "CASE-11": [],
+    "CASE-12": [],
+    "CASE-13": [
+      {
+        "rule": "AUTH-003",
+        "severity": "High",
+        "timestamp": "2026-01-02T12:00:12+00:00",
+        "source": "198.51.100.20",
+        "target": "user4@demo",
+        "evidence": [
+          "CASE-13-001",
+          "CASE-13-002",
+          "CASE-13-003",
+          "CASE-13-004",
+          "CASE-13-005"
+        ],
+        "attack": {
+          "id": "T1110.003",
+          "name": "Password Spraying",
+          "url": "https://attack.mitre.org/techniques/T1110/003/"
+        }
+      }
+    ],
+    "CASE-14": [
+      {
+        "rule": "AUTH-003",
+        "severity": "High",
+        "timestamp": "2026-01-02T12:00:16+00:00",
+        "source": "198.51.100.20",
+        "target": "user4@demo",
+        "evidence": [
+          "CASE-14-001",
+          "CASE-14-002",
+          "CASE-14-003",
+          "CASE-14-004",
+          "CASE-14-005"
+        ],
+        "attack": {
+          "id": "T1110.003",
+          "name": "Password Spraying",
+          "url": "https://attack.mitre.org/techniques/T1110/003/"
+        }
+      }
+    ],
+    "CASE-15": [],
+    "CASE-16": [
+      {
+        "rule": "AUTH-003",
+        "severity": "High",
+        "timestamp": "2026-01-02T12:00:12+00:00",
+        "source": "198.51.100.20",
+        "target": "user4@demo",
+        "evidence": [
+          "CASE-16-001",
+          "CASE-16-002",
+          "CASE-16-003",
+          "CASE-16-004",
+          "CASE-16-005"
+        ],
+        "attack": {
+          "id": "T1110.003",
+          "name": "Password Spraying",
+          "url": "https://attack.mitre.org/techniques/T1110/003/"
+        }
+      }
+    ],
+    "CASE-17": [],
+    "CASE-18": [],
+    "CASE-19": [
+      {
+        "rule": "AUTH-004",
+        "severity": "High",
+        "timestamp": "2026-01-02T12:00:09+00:00",
+        "source": "198.51.100.23",
+        "target": "user@demo",
+        "evidence": [
+          "CASE-19-001",
+          "CASE-19-002",
+          "CASE-19-003",
+          "CASE-19-004"
+        ],
+        "attack": {
+          "id": "T1110",
+          "name": "Brute Force",
+          "url": "https://attack.mitre.org/techniques/T1110/"
+        }
+      }
+    ],
+    "CASE-20": [
+      {
+        "rule": "AUTH-004",
+        "severity": "High",
+        "timestamp": "2026-01-02T12:00:12+00:00",
+        "source": "198.51.100.23",
+        "target": "user@demo",
+        "evidence": [
+          "CASE-20-001",
+          "CASE-20-002",
+          "CASE-20-003",
+          "CASE-20-004"
+        ],
+        "attack": {
+          "id": "T1110",
+          "name": "Brute Force",
+          "url": "https://attack.mitre.org/techniques/T1110/"
+        }
+      }
+    ],
+    "CASE-21": [],
+    "CASE-22": [
+      {
+        "rule": "AUTH-004",
+        "severity": "High",
+        "timestamp": "2026-01-02T12:00:09+00:00",
+        "source": "198.51.100.23",
+        "target": "user@demo",
+        "evidence": [
+          "CASE-22-001",
+          "CASE-22-002",
+          "CASE-22-003",
+          "CASE-22-004"
+        ],
+        "attack": {
+          "id": "T1110",
+          "name": "Brute Force",
+          "url": "https://attack.mitre.org/techniques/T1110/"
+        }
+      }
+    ],
+    "CASE-23": [],
+    "CASE-24": [],
+    "CASE-25": [
+      {
+        "rule": "NET-001",
+        "severity": "Medium",
+        "timestamp": "2026-01-02T12:00:21+00:00",
+        "source": "198.51.100.20",
+        "target": "192.0.2.30",
+        "evidence": [
+          "CASE-25-001",
+          "CASE-25-002",
+          "CASE-25-003",
+          "CASE-25-004",
+          "CASE-25-005",
+          "CASE-25-006",
+          "CASE-25-007",
+          "CASE-25-008"
+        ],
+        "attack": {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      }
+    ],
+    "CASE-26": [
+      {
+        "rule": "NET-001",
+        "severity": "Medium",
+        "timestamp": "2026-01-02T12:00:28+00:00",
+        "source": "198.51.100.20",
+        "target": "192.0.2.30",
+        "evidence": [
+          "CASE-26-001",
+          "CASE-26-002",
+          "CASE-26-003",
+          "CASE-26-004",
+          "CASE-26-005",
+          "CASE-26-006",
+          "CASE-26-007",
+          "CASE-26-008"
+        ],
+        "attack": {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      }
+    ],
+    "CASE-27": [],
+    "CASE-28": [
+      {
+        "rule": "NET-001",
+        "severity": "Medium",
+        "timestamp": "2026-01-02T12:00:21+00:00",
+        "source": "198.51.100.20",
+        "target": "192.0.2.30",
+        "evidence": [
+          "CASE-28-001",
+          "CASE-28-002",
+          "CASE-28-003",
+          "CASE-28-004",
+          "CASE-28-005",
+          "CASE-28-006",
+          "CASE-28-007",
+          "CASE-28-008"
+        ],
+        "attack": {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      }
+    ],
+    "CASE-29": [],
+    "CASE-30": [],
+    "CASE-31": [
+      {
+        "rule": "NET-002",
+        "severity": "Medium",
+        "timestamp": "2026-01-02T12:00:12+00:00",
+        "source": "198.51.100.20",
+        "target": "192.0.2.34",
+        "evidence": [
+          "CASE-31-001",
+          "CASE-31-002",
+          "CASE-31-003",
+          "CASE-31-004",
+          "CASE-31-005"
+        ],
+        "attack": {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      }
+    ],
+    "CASE-32": [
+      {
+        "rule": "NET-002",
+        "severity": "Medium",
+        "timestamp": "2026-01-02T12:00:16+00:00",
+        "source": "198.51.100.20",
+        "target": "192.0.2.34",
+        "evidence": [
+          "CASE-32-001",
+          "CASE-32-002",
+          "CASE-32-003",
+          "CASE-32-004",
+          "CASE-32-005"
+        ],
+        "attack": {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      }
+    ],
+    "CASE-33": [],
+    "CASE-34": [
+      {
+        "rule": "NET-002",
+        "severity": "Medium",
+        "timestamp": "2026-01-02T12:00:12+00:00",
+        "source": "198.51.100.20",
+        "target": "192.0.2.34",
+        "evidence": [
+          "CASE-34-001",
+          "CASE-34-002",
+          "CASE-34-003",
+          "CASE-34-004",
+          "CASE-34-005"
+        ],
+        "attack": {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      }
+    ],
+    "CASE-35": [],
+    "CASE-36": []
+  },
+  "extended": [
+    {
+      "rule": "AUTH-001",
+      "severity": "High",
+      "timestamp": "2026-01-01T09:00:35+00:00",
+      "source": "198.51.100.44",
+      "target": "ops@demo",
+      "evidence": [
+        "EV-002",
+        "EV-003",
+        "EV-004",
+        "EV-005",
+        "EV-006"
+      ],
+      "attack": {
+        "id": "T1110.001",
+        "name": "Password Guessing",
+        "url": "https://attack.mitre.org/techniques/T1110/001/"
+      }
+    },
+    {
+      "rule": "AUTH-002",
+      "severity": "High",
+      "timestamp": "2026-01-01T09:00:46+00:00",
+      "source": "198.51.100.44",
+      "target": "ops@demo",
+      "evidence": [
+        "EV-002",
+        "EV-003",
+        "EV-004",
+        "EV-005",
+        "EV-006",
+        "EV-007"
+      ],
+      "attack": {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "url": "https://attack.mitre.org/techniques/T1078/"
+      }
+    },
+    {
+      "rule": "NET-001",
+      "severity": "Medium",
+      "timestamp": "2026-01-01T09:01:41+00:00",
+      "source": "203.0.113.77",
+      "target": "192.0.2.10",
+      "evidence": [
+        "EV-008",
+        "EV-009",
+        "EV-010",
+        "EV-011",
+        "EV-012",
+        "EV-013",
+        "EV-014",
+        "EV-015"
+      ],
+      "attack": {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "url": "https://attack.mitre.org/techniques/T1046/"
+      }
+    },
+    {
+      "rule": "AUTH-003",
+      "severity": "High",
+      "timestamp": "2026-01-02T12:00:12+00:00",
+      "source": "198.51.100.20",
+      "target": "user4@demo",
+      "evidence": [
+        "AUTH-003-001",
+        "AUTH-003-002",
+        "AUTH-003-003",
+        "AUTH-003-004",
+        "AUTH-003-005"
+      ],
+      "attack": {
+        "id": "T1110.003",
+        "name": "Password Spraying",
+        "url": "https://attack.mitre.org/techniques/T1110/003/"
+      }
+    },
+    {
+      "rule": "AUTH-004",
+      "severity": "High",
+      "timestamp": "2026-01-02T12:02:09+00:00",
+      "source": "198.51.100.23",
+      "target": "user@demo",
+      "evidence": [
+        "AUTH-004-001",
+        "AUTH-004-002",
+        "AUTH-004-003",
+        "AUTH-004-004"
+      ],
+      "attack": {
+        "id": "T1110",
+        "name": "Brute Force",
+        "url": "https://attack.mitre.org/techniques/T1110/"
+      }
+    },
+    {
+      "rule": "NET-002",
+      "severity": "Medium",
+      "timestamp": "2026-01-02T12:04:12+00:00",
+      "source": "198.51.100.20",
+      "target": "192.0.2.34",
+      "evidence": [
+        "NET-002-001",
+        "NET-002-002",
+        "NET-002-003",
+        "NET-002-004",
+        "NET-002-005"
+      ],
+      "attack": {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "url": "https://attack.mitre.org/techniques/T1046/"
+      }
+    }
+  ]
+}
