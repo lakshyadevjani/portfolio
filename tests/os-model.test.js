@@ -89,3 +89,12 @@ test('fraud project links to the clean public lab and makes synthetic evaluation
  assert.match(project.desc,/6,759 held-out synthetic/);
  assert.equal(askJessy('Explain financial fraud detection').project,project.id);
 });
+
+
+test('threat investigation lab links to reviewed public source and describes synthetic evidence',()=>{
+ const project=projects.find(p=>p.id==='threat-detection-dashboard');
+ assert.equal(project.link,'https://github.com/lakshyadevjani/Threat-Detection-Lab');
+ assert.match(project.desc,/16 reproducible fictional events/);
+ assert.match(project.sourceNote,/not proof of attack/);
+ assert.equal(askJessy('Explain threat detection').project,project.id);
+});

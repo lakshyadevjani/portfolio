@@ -59,6 +59,8 @@ export function askJessy(question) {
   }
   const project = /dpdp|privacy policy|data protection act/.test(q)
     ? projects.find(p=>p.id==='dpdp-compliance-checker')
+    : /threat detection|alert investigation|alert dashboard|authentication failures/.test(q)
+    ? projects.find(p=>p.id==='threat-detection-dashboard')
     : /financial fraud|fraud detection|fraud review|transaction review|banking ledger/.test(q)
     ? projects.find(p=>p.id==='financial-fraud-detection')
     : /human[- ]in[- ]the[- ]loop|hitl|ai supervisor|voice supervisor|livekit/.test(q)
