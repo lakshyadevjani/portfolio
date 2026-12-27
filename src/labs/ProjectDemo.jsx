@@ -2,8 +2,9 @@ import {useEffect,useState} from 'react';
 import {Link,useParams} from 'react-router-dom';
 import {projects} from '../data/projects';
 import {getProjectDemo} from '../data/projectDemos';
-import {RsaDemo,CalmDemo,SiemDemo,ThreatDemo,FraudDemo,WheatDemo,JessyDemo,SupervisorDemo,SpamDemo} from './LabViews';
+import {RsaDemo,CalmDemo,SiemDemo,ThreatDemo,FraudDemo,WheatDemo,SupervisorDemo,SpamDemo} from './LabViews';
 import './labs.css';
+import JessyHealthDemo from './JessyHealthDemo';
 
 const demoViews={
  'siem-security-monitoring':{View:SiemDemo,subtitle:'Replay fictional network and authentication events; correlate and investigate evidence.',mode:'Rule-based replay'},
@@ -12,7 +13,7 @@ const demoViews={
  'financial-fraud-detection':{View:FraudDemo,subtitle:'Score fictional transactions using the published model and review past-only evidence.',mode:'Trained model · local'},
  'digital-twin-water-pipeline':{View:WheatDemo,subtitle:'Manipulate simulated wheat-field readings and calculate the current source model’s field state.',mode:'Virtual field simulation'},
  'calmsense-iot-stress-checker':{View:CalmDemo,subtitle:'Generate fictional sensor signals and explore their contribution to the model index.',mode:'Sensor simulation'},
- 'jessy-ai-assistant':{View:JessyDemo,subtitle:'Preview the scripted assistant and inspect, approve or deny fictional automation requests.',mode:'Scripted · isolated'},
+ 'jessy-ai-assistant':{View:JessyHealthDemo,subtitle:'Record fictional vitals, review measurement history and test wellness and human-reviewed care workflows.',mode:'Healthcare workflow simulation'},
  'ai-spam-detection':{View:SpamDemo,subtitle:'Classify a fictional message with the actual five exported classifiers and inspect their votes.',mode:'Trained models · local'},
  'human-in-the-loop-ai-supervisor':{View:SupervisorDemo,subtitle:'Escalate unknown text requests to a human supervisor and test how learned answers are reused.',mode:'Workflow simulation'}
 };

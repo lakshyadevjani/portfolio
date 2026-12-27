@@ -33,14 +33,14 @@ export const projects = [
   },
   {
     id: 'jessy-ai-assistant',
-    title: 'JESSY: Personal Assistant & Action Review Lab',
+    title: 'JESSY: AI-Powered Healthcare & Wellness Assistant',
     category: 'AI',
     date: '2025 – Dec 2026',
-    image: '/images/projects/jessy-review.png',
+    preview: 'jessy',
     link: 'https://github.com/lakshyadevjani/JESSY-Assistant-Lab',
     tech: ['React (Vite)', 'Express.js', 'SQLite', 'Groq API', 'n8n', 'Docker Compose', 'Whisper.cpp', 'Piper'],
-    desc: 'A local-first personal assistant prototype with a React workspace, authenticated Express/SQLite API, private record keeping and optional AI and voice integrations. Explicit consent gates external AI text and conversation history; persistent action review requires an operator to inspect fixed n8n test payloads, approve or deny them, and prevent duplicate dispatch. The browser-only demo uses fictional requests and scripted replies, with no backend or API credentials required.',
-    sourceNote: 'The screenshot is from the tested isolated demo. Backend policy and SQLite regression tests, frontend build/lint and desktop/mobile browser checks passed. Real Groq, n8n, and voice models require separate configuration and testing. SQLite is not encrypted by this application; it is not a medical or emergency service. Legacy databases and recordings remain private.',
+    desc: 'A local-first healthcare and wellness assistant with vitals recording, measurement history, local health records, a Calm Protocol timer, and optional AI and voice integrations. The authenticated Express/SQLite workspace gates external AI text and history with consent; n8n test actions require human review. The public healthcare demo uses fictional requests and scripted replies, editable sample vitals, charts and CSV export without a backend or credentials.',
+    sourceNote: 'The public healthcare demo uses an illustrated project preview. Records reset on reload; no real health data, clinical scoring, diagnosis, external AI or notifications are involved. Real Groq, n8n, and voice models require separate configuration and testing. SQLite is not encrypted by this application; it is not a medical or emergency service. Legacy databases and recordings remain private.',
   },
   {
     id: 'rsa-encryption-app',

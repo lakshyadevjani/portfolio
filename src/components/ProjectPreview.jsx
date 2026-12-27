@@ -1,6 +1,12 @@
 import './project-preview.css';
 
 const previews = {
+  jessy: {
+    name: 'JESSY Healthcare',
+    mark: '+',
+    summary: 'WELLNESS & HEALTH RECORDS',
+    steps: ['Record vitals', 'Review history', 'Care workflow'],
+  },
   dpdp: {
     name: 'DPDP Policy Review',
     mark: 'DPDP',

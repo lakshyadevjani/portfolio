@@ -2,7 +2,7 @@
 export const projectDemos=Object.freeze({
  'dpdp-compliance-checker':{label:'Open hosted demo (sign-in required)',href:'https://dpdp-compliance-checker.onrender.com/',external:true},
  'siem-security-monitoring':{label:'Try SIEM investigation',href:'/demo/siem-security-monitoring'},
- 'jessy-ai-assistant':{label:'Try JESSY action review',href:'/demo/jessy-ai-assistant'},
+ 'jessy-ai-assistant':{label:'Try healthcare assistant',href:'/demo/jessy-ai-assistant'},
  'rsa-encryption-app':{label:'Try encryption & decryption',href:'/demo/rsa-encryption-app'},
  'threat-detection-dashboard':{label:'Try log investigation',href:'/demo/threat-detection-dashboard'},
  'financial-fraud-detection':{label:'Try transaction review',href:'/demo/financial-fraud-detection'},

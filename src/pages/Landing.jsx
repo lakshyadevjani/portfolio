@@ -14,7 +14,7 @@ const featured = {
   'siem-security-monitoring': ['AI-driven SIEM', 'Investigating synthetic security incidents with evidence-linked alerts, analyst triage and optional local monitoring.', 'Python · Flask · Scapy · Docker'],
   'rsa-encryption-app': ['Browser-based RSA encryption', 'Encrypting and decrypting text with RSA-OAEP using the Web Crypto API.', 'JavaScript · Web Crypto · Node.js'],
   'human-in-the-loop-ai-supervisor': ['Human-in-the-loop AI supervisor', 'Escalating uncertain voice-assistant requests to a human, then feeding answers back into the knowledge base.', 'Python · LiveKit · Flask'],
-  'jessy-ai-assistant': ['JESSY personal assistant', 'A containerized assistant with voice input, workflow automation and encrypted local data.', 'Express · n8n · React · Docker'],
+  'jessy-ai-assistant': ['JESSY healthcare & wellness assistant', 'Explore fictional vitals, history, wellness sessions and human-reviewed care workflows.', 'Express · n8n · React · Docker'],
 };
 const orderedProjects = [
   ...featuredIds.map(id => projects.find(p => p.id === id)).filter(Boolean),
