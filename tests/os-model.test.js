@@ -81,3 +81,11 @@ test('DPDP is featured and assistant project lookups remain correct after reorde
   assert.match(askJessy('Explain RSA').text,/RSA-OAEP/);
   assert.match(askJessy('Explain Jessy').text,/n8n/);
 });
+
+test('fraud project makes private source and synthetic evaluation explicit',()=>{
+ const project=projects.find(p=>p.id==='financial-fraud-detection');
+ assert.equal(project.link,null);
+ assert.match(project.sourceNote,/temporarily private/);
+ assert.match(project.desc,/6,759 held-out synthetic/);
+ assert.equal(askJessy('Explain financial fraud detection').project,project.id);
+});
