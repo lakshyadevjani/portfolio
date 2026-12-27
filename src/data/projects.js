@@ -98,9 +98,10 @@ export const projects = [
     date: 'Jun – Dec 2026',
     image: '/images/projects/calmsense-review.png',
     link: 'https://github.com/lakshyadevjani/CalmSense-IoT-Lab',
+    demoLink: 'https://lakshya-calmsense.onrender.com/demo',
     tech: ['Node.js', 'Express.js', 'MongoDB (sessions)', 'JavaScript', 'Canvas'],
-    desc: 'An educational IoT monitor that simulates heart rate, skin conductance, oxygen saturation and temperature. Preserves the original weighted stress index, adds deterministic signal scenarios, contribution charts, CSV export and authenticated, bounded JSON reading history. A browser-only demo makes the simulation independently reproducible.',
-    sourceNote: 'Generated data only; no physical sensors or clinical diagnosis. MongoDB stores operator sessions, not readings.',
+    desc: 'An educational IoT monitor that simulates heart rate, skin conductance, oxygen saturation and temperature. Preserves the original weighted stress index, adds deterministic signal scenarios, contribution charts, CSV export and authenticated, bounded JSON reading history. The standalone hosted Express dashboard uses the same browser simulation engine, with scenario selection, start/pause, single-sample generation, live trend updates, reset and CSV export. Nine local automated tests cover the simulation, storage, security and demo-mode isolation.',
+    sourceNote: 'Generated data only; no physical sensors or clinical diagnosis. MongoDB stores operator sessions, not readings. The public service runs in the isolated browser-only mode, with no private API or stored readings. Free hosting may take time to wake up.',
   },
   {
     id: 'vulnscan-dependency-scanner',
