@@ -11,7 +11,7 @@ import {generateRsaKeyPair,encryptDirect,decryptDirect,encryptHybrid,decryptHybr
 const data=name=>JSON.parse(readFileSync(new URL('../src/labs/data/'+name+'.json',import.meta.url),'utf8'));
 test('project demos are explicit, unique, and never fall back to SIEM',()=>{
  const local=Object.entries(projectDemos).filter(([,v])=>v.href.startsWith('/demo/'));
- assert.equal(local.length,5);assert.equal(new Set(local.map(([,v])=>v.href)).size,5);
+ assert.equal(local.length,4);assert.equal(new Set(local.map(([,v])=>v.href)).size,4);
  for(const [id,v] of local){assert.equal(v.href,'/demo/'+id);assert.ok(projects.find(p=>p.id===id));}
  assert.equal(getProjectDemo('vulnscan-dependency-scanner'),null);
  assert.equal(getProjectDemo('constructor'),null);
@@ -24,6 +24,8 @@ test('project demos are explicit, unique, and never fall back to SIEM',()=>{
  assert.equal(getProjectDemo('financial-fraud-detection').external,true);
  assert.equal(getProjectDemo('ai-spam-detection').href,projects.find(p=>p.id==='ai-spam-detection').demoLink);
  assert.equal(getProjectDemo('ai-spam-detection').external,true);
+ assert.equal(getProjectDemo('jessy-ai-assistant').href,projects.find(p=>p.id==='jessy-ai-assistant').demoLink);
+ assert.equal(getProjectDemo('jessy-ai-assistant').external,true);
  assert.equal(getProjectDemo('lakshyaos-portfolio').href,'/workspace');
 });
 test('real Web Crypto classic and hybrid round trips',async()=>{

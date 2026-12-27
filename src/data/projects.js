@@ -39,9 +39,10 @@ export const projects = [
     date: '2025 – Dec 2026',
     preview: 'jessy',
     link: 'https://github.com/lakshyadevjani/JESSY-Assistant-Lab',
+    demoLink: 'https://lakshya-jessy-health.onrender.com/',
     tech: ['React (Vite)', 'Express.js', 'SQLite', 'Groq API', 'n8n', 'Docker Compose', 'Whisper.cpp', 'Piper'],
-    desc: 'A local-first healthcare and wellness assistant with vitals recording, measurement history, local health records, a Calm Protocol timer, and optional AI and voice integrations. The authenticated Express/SQLite workspace gates external AI text and history with consent; n8n test actions require human review. The public healthcare demo uses fictional requests and scripted replies, editable sample vitals, charts and CSV export without a backend or credentials.',
-    sourceNote: 'The public healthcare demo uses an illustrated project preview. Records reset on reload; no real health data, clinical scoring, diagnosis, external AI or notifications are involved. Real Groq, n8n, and voice models require separate configuration and testing. SQLite is not encrypted by this application; it is not a medical or emergency service. Legacy databases and recordings remain private.',
+    desc: 'A local-first healthcare and wellness assistant with vitals recording, measurement history, local health records, a Calm Protocol timer, and optional AI and voice integrations. The authenticated Express/SQLite workspace gates external AI text and history with consent; n8n test actions require human review. The hosted React/Express healthcare workspace stores fixed fictional vitals, scripted replies and simulated care review decisions in isolated temporary SQLite sessions. It includes measurement charts, CSV export and a wellness timer. Twenty-two automated tests cover local and hosted workflows.',
+    sourceNote: 'The public healthcare workspace uses an illustrated project preview. Reload starts a fresh fictional workspace; reset replaces its state, and idle sessions expire after 30 minutes. Only preset inputs are accepted; no real health data, clinical scoring, diagnosis, external AI or notifications are involved. Real Groq, n8n, and voice models require separate configuration and testing. SQLite is not encrypted by this application; it is not a medical or emergency service. Legacy databases and recordings remain private.',
   },
   {
     id: 'rsa-encryption-app',

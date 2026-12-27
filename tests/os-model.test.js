@@ -102,7 +102,9 @@ test('threat investigation lab links to reviewed public source and describes syn
 test('JESSY lab links to clean public source and makes external integration limits explicit',()=>{
  const project=projects.find(p=>p.id==='jessy-ai-assistant');
  assert.equal(project.link,'https://github.com/lakshyadevjani/JESSY-Assistant-Lab');
- assert.match(project.desc,/fictional requests and scripted replies/);
+ assert.match(project.desc,/fixed fictional vitals, scripted replies and simulated care review decisions/);
+ assert.match(project.desc,/temporary SQLite sessions/);
+ assert.match(project.sourceNote,/Only preset inputs are accepted/);
  assert.match(project.sourceNote,/SQLite is not encrypted/);
  assert.equal(askJessy('Explain JESSY').project,project.id);
  assert.match(askJessy('Explain JESSY').text,/separate configuration and testing/);
