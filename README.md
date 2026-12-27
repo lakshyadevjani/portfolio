@@ -64,3 +64,11 @@ the original `src/data/` files. The Render static deployment stays unchanged.
 
 Preferences are stored locally. No production dependencies were added.
 Run `npm test` for the model tests and `npm run build` before deploying.
+
+### Project-specific interactive demos
+
+The home project detail dialog, Project Explorer and conventional Projects page all use the same explicit action map in `src/data/projectDemos.js`. There is no default SIEM redirect. Nine local browser labs plus the existing protected DPDP link and the portfolio workspace are available; the private VulnScan project remains overview-only. The standalone Security Centre and local portfolio-assistant apps are unchanged.
+
+The demo implementations reuse the RSA Web Crypto implementation, threat rule matcher, CalmSense simulation calculations, fraud numerical model and fixtures, SIEM 19-event correlation fixture, and the spam lab's trained TF-IDF/classifier parameters. Browser adaptations of JESSY and the supervisor workflow are clearly marked scripted/simulated (no actual AI, calls, or dispatch). The digital twin repository currently contains a wheat-field model; the portfolio uses its field-scoring and stress indicators, not a fabricated pipeline simulation.
+
+No lab sends visitor-provided input to a server; state resets on reload. The spam classifier supports ASCII text only, and its browser vote parity is verified against 372 fictional messages from the Python lab. To regenerate the model export, run `scripts/export_spam_browser.py` with the original Spam-Detection-Review-Lab's pinned Python environment and local repository path. Source credit for the MIT-licensed upstream spam project is retained. The browser labs are educational, not production or diagnostic services.

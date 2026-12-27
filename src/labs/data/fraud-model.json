@@ -1,0 +1,35 @@
+{
+  "format_version": 1,
+  "features": [
+    "log_amount",
+    "log_recent_outgoing",
+    "new_recipient",
+    "log_amount_vs_mean",
+    "no_history"
+  ],
+  "mean": [
+    7.696916153788477,
+    0.13953079278837677,
+    0.30039791857973674,
+    -0.3147801740299691,
+    0.021426385062748698
+  ],
+  "scale": [
+    1.0919460478418168,
+    0.30548332366823444,
+    0.4584310298100996,
+    0.8904792793892736,
+    0.1448008808187701
+  ],
+  "coefficients": [
+    0.219726773992288,
+    0.969493228702175,
+    0.3831565821881793,
+    0.5269143178762004,
+    -0.40425600752496993
+  ],
+  "intercept": -4.790083178287544,
+  "threshold": 0.023,
+  "training_source": "fictional_simulation",
+  "algorithm": "standardized logistic regression"
+}

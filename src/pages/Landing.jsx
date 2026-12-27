@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { siteConfig } from '../data/site';
 import { projects } from '../data/projects';
+import ProjectDemoLink from '../components/ProjectDemoLink';
+import { getProjectDemo } from '../data/projectDemos';
 import { commands, terminalCommand } from '../os/model';
 import './landing.css';
 
@@ -105,7 +107,7 @@ function ProjectDetails({ selected, close }) {
       {selected.sourceNote && <p>{selected.sourceNote}</p>}
       {selected.attribution && <p>Source credit: <a href={selected.attribution.url} {...external}>{selected.attribution.label}</a></p>}
       {selected.link && <a href={selected.link} {...external}>View repository ↗</a>}
-      {selected.demoLink && <div className="detail-app"><a href={selected.demoLink} {...external}>Open hosted demo (sign-in required) ↗</a></div>}
+      {getProjectDemo(selected.id) && <div className="detail-app"><ProjectDemoLink projectId={selected.id}/></div>}
       <div className="detail-app"><Link to={'/workspace?app=projects&project='+encodeURIComponent(selected.id)}>Open in Project Explorer ↗</Link></div>
     </>}
   </dialog>;

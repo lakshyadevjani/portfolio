@@ -1,0 +1,15 @@
+// Every action is deliberately mapped to exactly one project. No fallback to SIEM.
+export const projectDemos=Object.freeze({
+ 'dpdp-compliance-checker':{label:'Open hosted demo (sign-in required)',href:'https://dpdp-compliance-checker.onrender.com/',external:true},
+ 'siem-security-monitoring':{label:'Try SIEM investigation',href:'/demo/siem-security-monitoring'},
+ 'jessy-ai-assistant':{label:'Try JESSY action review',href:'/demo/jessy-ai-assistant'},
+ 'rsa-encryption-app':{label:'Try encryption & decryption',href:'/demo/rsa-encryption-app'},
+ 'threat-detection-dashboard':{label:'Try log investigation',href:'/demo/threat-detection-dashboard'},
+ 'financial-fraud-detection':{label:'Try transaction review',href:'/demo/financial-fraud-detection'},
+ 'digital-twin-water-pipeline':{label:'Try wheat field simulation',href:'/demo/digital-twin-water-pipeline'},
+ 'calmsense-iot-stress-checker':{label:'Try signal simulation',href:'/demo/calmsense-iot-stress-checker'},
+ 'ai-spam-detection':{label:'Try message classification',href:'/demo/ai-spam-detection'},
+ 'human-in-the-loop-ai-supervisor':{label:'Try supervisor workflow',href:'/demo/human-in-the-loop-ai-supervisor'},
+ 'lakshyaos-portfolio':{label:'Launch LakshyaOS workspace',href:'/workspace'}
+});
+export function getProjectDemo(id){return Object.hasOwn(projectDemos,id)?projectDemos[id]:null;}

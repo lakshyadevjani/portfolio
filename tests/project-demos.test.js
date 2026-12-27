@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {projects} from '../src/data/projects.js';
+import {getProjectDemo,projectDemos} from '../src/data/projectDemos.js';
+import {fraudAnalyze,siemDetect,fieldStatus,fieldBaseline,resolveRequest,lookupQuestion,supervisorSeed} from '../src/labs/lab-models.js';
+import {classifyLog,correlate} from '../src/labs/threat-rules.js';
+import {score,sampleAt} from '../src/labs/calm-model.js';
+import {makeSpamClassifier,validSpamText} from '../src/labs/spam-inference.js';
+import {generateRsaKeyPair,encryptDirect,decryptDirect,encryptHybrid,decryptHybrid} from '../src/labs/rsa-crypto.js';
+const data=name=>JSON.parse(readFileSync(new URL('../src/labs/data/'+name+'.json',import.meta.url),'utf8'));
+test('project demos are explicit, unique, and never fall back to SIEM',()=>{
+ const local=Object.entries(projectDemos).filter(([,v])=>v.href.startsWith('/demo/'));
+ assert.equal(local.length,9);assert.equal(new Set(local.map(([,v])=>v.href)).size,9);
+ for(const [id,v] of local){assert.equal(v.href,'/demo/'+id);assert.ok(projects.find(p=>p.id===id));}
+ assert.equal(getProjectDemo('vulnscan-dependency-scanner'),null);
+ assert.equal(getProjectDemo('constructor'),null);
+ assert.equal(getProjectDemo('dpdp-compliance-checker').href,projects.find(p=>p.id==='dpdp-compliance-checker').demoLink);
+ assert.equal(getProjectDemo('lakshyaos-portfolio').href,'/workspace');
+});
+test('real Web Crypto classic and hybrid round trips',async()=>{
+ const pair=await generateRsaKeyPair(2048);const message='Local-demo test';
+ assert.equal(await decryptDirect(pair.privateKey,await encryptDirect(pair.publicKey,message)),message);
+ assert.equal(await decryptHybrid(pair.privateKey,await encryptHybrid(pair.publicKey,message.repeat(30))),message.repeat(30));
+});
+test('fraud browser feature and score parity against PHP/Python fixture',()=>{
+ const ref=data('fraud-parity'),rows=fraudAnalyze(data('fraud-events'),data('fraud-model'));
+ assert.equal(rows.length,ref.length);
+ for(const r of rows){const expected=ref.find(x=>x.id===r.sno);assert.ok(Math.abs(r.score-expected.score)<1e-10);
+  r.features.forEach((x,i)=>assert.ok(Math.abs(x-expected.features[i])<1e-10));}
+});
+test('SIEM fixture yields all three evidence-linked temporal rules',()=>{
+ const source=data('siem-events'),alerts=siemDetect(source);
+ assert.equal(alerts.length,3);assert.deepEqual(alerts.map(a=>a.rule),['AUTH-001','AUTH-002','NET-001']);assert.equal(siemDetect(source.slice(0,4)).length,0);
+ for(const a of alerts)assert.ok(a.evidence.every(id=>source.some(e=>e.id===id)));
+});
+test('threat matcher distinguishes benign log and escalates repeated failures',()=>{
+ assert.equal(classifyLog('No malware detected during routine scan').ruleId,'unclassified');
+ const v=classifyLog('Failed password for fictional user');assert.equal(v.ruleId,'auth-failure');assert.equal(correlate(v,4).severity,'low');assert.equal(correlate(v,5).severity,'high');
+});
+test('CalmSense uses deterministic source model; field thresholds respond to stress',()=>{
+ assert.ok(score(sampleAt(0,'variation')).index>score(sampleAt(0,'baseline')).index);
+ assert.equal(fieldStatus(fieldBaseline).score,100);const drought=fieldStatus({...fieldBaseline,moisture:18,temp:36});
+ assert.ok(drought.score<100);assert.ok(drought.flags.some(f=>/Drought/.test(f)));assert.ok(drought.flags.some(f=>/Heading/.test(f)));
+});
+test('supervisor learns only a resolved pending request, duplicate resolution is rejected',()=>{
+ const state={kb:supervisorSeed,requests:[{id:'r1',question:'Is the stylist available?',status:'pending'}]};
+ assert.equal(lookupQuestion(state.kb,state.requests[0].question),null);
+ const next=resolveRequest(state,'r1','Fictional booking confirmed');
+ assert.equal(lookupQuestion(next.kb,'Is the stylist available?'),'Fictional booking confirmed');assert.equal(resolveRequest(next,'r1','Changed'),next);
+});
+test('all five exported spam classifiers match Python votes on every ASCII fixture',()=>{
+ const classify=makeSpamClassifier(data('spam-vectorizers'),data('spam-linear'),data('spam-forest'),data('spam-xgb'));
+ const cases=data('spam-parity');assert.equal(cases.length,372);
+ for(const c of cases){const out=classify(c.text);assert.deepEqual(out.votes,c.votes,c.text);assert.ok(Math.abs(out.score-c.score)<1e-9);}
+ assert.equal(validSpamText(''),false);assert.equal(validSpamText('café'),false);
+});
