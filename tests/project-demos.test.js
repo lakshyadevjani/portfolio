@@ -13,7 +13,9 @@ test('project demos are explicit, unique, and never fall back to SIEM',()=>{
  const local=Object.entries(projectDemos).filter(([,v])=>v.href.startsWith('/demo/'));
  assert.equal(local.length,0);assert.equal(new Set(Object.values(projectDemos).map(v=>v.href)).size,Object.keys(projectDemos).length);
  for(const [id,v] of local){assert.equal(v.href,'/demo/'+id);assert.ok(projects.find(p=>p.id===id));}
- assert.equal(getProjectDemo('vulnscan-dependency-scanner'),null);
+ assert.equal(getProjectDemo('vulnscan-dependency-scanner').href,projects.find(p=>p.id==='vulnscan-dependency-scanner').demoLink);
+ assert.equal(getProjectDemo('vulnscan-dependency-scanner').external,true);
+ assert.equal(projects.find(p=>p.id==='vulnscan-dependency-scanner').link,null);
  assert.equal(getProjectDemo('constructor'),null);
  assert.equal(getProjectDemo('dpdp-compliance-checker').href,projects.find(p=>p.id==='dpdp-compliance-checker').demoLink);
  assert.equal(getProjectDemo('siem-security-monitoring').href,projects.find(p=>p.id==='siem-security-monitoring').demoLink);

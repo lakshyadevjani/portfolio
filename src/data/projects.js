@@ -111,9 +111,10 @@ export const projects = [
     date: 'Apr 2026',
     preview: 'vulnscan',
     link: null,
-    tech: ['HTML', 'CSS', 'JavaScript', 'OSV API', 'CVE', 'JSON'],
-    desc: 'A local security dashboard for auditing Python dependencies from requirements.txt. It queries vulnerability advisories, classifies findings by severity, displays expandable CVE details and tracks scan history. Reports can be exported as a ZIP containing HTML, JSON and the scanned package list.',
-    sourceNote: 'Private repository — project overview only.',
+    demoLink: 'https://lakshya-vulnscan.onrender.com/',
+    tech: ['Python', 'Flask', 'JavaScript', 'OSV API', 'CVSS', 'GitHub Actions'],
+    desc: 'A dependency advisory dashboard with exact PyPI version parsing, live OSV queries, CVSS severity, fix-version evidence, before/after comparison, session history and downloadable ZIP reports. The public Flask lab scans curated package pins; an authenticated local operator mode retains custom requirements-file scanning. Thirteen automated Python tests and report export checks cover authentication, parser limits, pagination, failure states and report escaping.',
+    sourceNote: 'Repository remains private. Public scans use curated public dependencies only, with a clearly labeled historical reference exercise available separately. No match is not proof of safety; failed lookups are reported explicitly. Free hosting may take time to wake up.',
   },
   {
     id: 'ai-spam-detection',

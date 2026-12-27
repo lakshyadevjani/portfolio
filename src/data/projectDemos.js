@@ -10,6 +10,7 @@ export const projectDemos=Object.freeze({
  'calmsense-iot-stress-checker':{label:'Open hosted CalmSense signal lab',href:'https://lakshya-calmsense.onrender.com/demo',external:true},
  'ai-spam-detection':{label:'Open hosted message review',href:'https://lakshya-spam-review.onrender.com/',external:true},
  'human-in-the-loop-ai-supervisor':{label:'Open hosted supervisor workflow',href:'https://lakshya-ai-supervisor.onrender.com/',external:true},
+ 'vulnscan-dependency-scanner':{label:'Open hosted dependency scanner',href:'https://lakshya-vulnscan.onrender.com/',external:true},
  'lakshyaos-portfolio':{label:'Launch LakshyaOS workspace',href:'/workspace'}
 });
 export function getProjectDemo(id){return Object.hasOwn(projectDemos,id)?projectDemos[id]:null;}
