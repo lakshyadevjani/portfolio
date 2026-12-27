@@ -12,7 +12,7 @@ const fallbackRepos = [
   { name: 'digital-twin-water-pipeline-monitoring', html_url: 'https://github.com/lakshyadevjani/digital-twin-water-pipeline-monitoring', language: 'HTML' },
   { name: 'CalmSense-IoT-Lab', html_url: 'https://github.com/lakshyadevjani/CalmSense-IoT-Lab', language: 'JavaScript' },
   { name: 'threat', html_url: 'https://github.com/lakshyadevjani/threat', language: 'JavaScript' },
-  { name: 'spam-detection', html_url: 'https://github.com/lakshyadevjani/spam-detection', language: 'Python' },
+  { name: 'Spam-Detection-Review-Lab', html_url: 'https://github.com/lakshyadevjani/Spam-Detection-Review-Lab', language: 'Python' },
   { name: 'portfolio', html_url: 'https://github.com/lakshyadevjani/portfolio', language: 'JavaScript' },
   { name: 'human-in-the-loop-ai-supervisor', html_url: 'https://github.com/lakshyadevjani/human-in-the-loop-ai-supervisor', language: 'Python' },
 ];

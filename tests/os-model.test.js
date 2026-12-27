@@ -125,3 +125,14 @@ test('RSA lab preserves classic format, links to original public repo and descri
  assert.equal(askJessy('Explain RSA encryption').project,project.id);
  assert.match(askJessy('Explain RSA encryption').text,/unencrypted/);
 });
+
+test('spam lab points at the public clean copy and reports synthetic evaluation honestly',()=>{
+ const project=projects.find(p=>p.id==='ai-spam-detection');
+ assert.equal(project.link,'https://github.com/lakshyadevjani/Spam-Detection-Review-Lab');
+ assert.equal(project.image,'/images/projects/spam-review.png');
+ assert.match(project.sourceNote,/Synthetic evaluation/);
+ assert.match(project.sourceNote,/seven missed spam/);
+ assert.match(project.attribution.url,/adamspd/);
+ assert.equal(askJessy('Explain message review').project,project.id);
+ assert.match(askJessy('Explain spam detection').text,/not a probability/);
+});

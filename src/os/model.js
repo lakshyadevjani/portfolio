@@ -69,7 +69,7 @@ export function askJessy(question) {
     ? projects.find(p=>p.id==='human-in-the-loop-ai-supervisor')
     : /vulnscan|dependency vulnerab|dependency scanner/.test(q)
     ? projects.find(p=>p.id==='vulnscan-dependency-scanner')
-    : /spam|spam-detector/.test(q)
+    : /spam|message review|phishing (?:text|cue|message)/.test(q)
       ? projects.find(p=>p.id==='ai-spam-detection')
       : /lakshyaos/.test(q)
         ? projects.find(p=>p.id==='lakshyaos-portfolio')
