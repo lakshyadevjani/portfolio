@@ -58,11 +58,12 @@ test('all five exported spam classifiers match Python votes on every ASCII fixtu
  assert.equal(validSpamText(''),false);assert.equal(validSpamText('café'),false);
 });
 
-test('SIEM six-rule engine and 36-case evaluation match Python event evidence and metrics',async()=>{
+test('SIEM six-rule engine and 60-case evaluation match Python event evidence and metrics',async()=>{
  const {normalizeBatch,mergeEvents,evaluateCases}=await import('../src/labs/siem-engine.js');
- const cases=data('siem-evaluation-cases'),reference=data('siem-evaluation-parity');
+ const cases=[...data('siem-evaluation-cases'),...data('siem-challenge-cases')],reference=data('siem-evaluation-parity');
  const signature=({rule,severity,timestamp,source,target,evidence,attack})=>({rule,severity,timestamp,source,target,evidence,attack});
  assert.deepEqual(evaluateCases(cases),reference.report);
+ assert.equal(reference.report.metrics.count,60);assert.equal(reference.report.metrics.fn,11);assert.equal(reference.report.by_focus_rule["AUTH-002"].fn,2);
  for(const c of cases)assert.deepEqual(siemDetect(normalizeBatch(c.events)).map(signature),reference.cases[c.id],c.id);
  const seed=data('siem-events'),extra=normalizeBatch(data('siem-additional-events')),merged=mergeEvents(seed,extra);
  assert.equal(merged.events.length,33);

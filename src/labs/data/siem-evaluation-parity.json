@@ -4,90 +4,90 @@
     "unit": "independent scenario: any candidate alert",
     "warning": "Curated synthetic exercise; not an estimate of production accuracy.",
     "metrics": {
-      "tp": 12,
-      "fp": 6,
-      "tn": 12,
-      "fn": 6,
-      "count": 36,
-      "accuracy": 0.6666666666666666,
-      "precision": 0.6666666666666666,
-      "recall": 0.6666666666666666,
-      "f1": 0.6666666666666666,
-      "false_positive_rate": 0.3333333333333333
+      "tp": 19,
+      "fp": 12,
+      "tn": 18,
+      "fn": 11,
+      "count": 60,
+      "accuracy": 0.6166666666666667,
+      "precision": 0.6129032258064516,
+      "recall": 0.6333333333333333,
+      "f1": 0.6229508196721312,
+      "false_positive_rate": 0.4
     },
-    "event_count": 172,
+    "event_count": 304,
     "by_focus_rule": {
       "AUTH-001": {
-        "tp": 2,
-        "fp": 1,
-        "tn": 2,
-        "fn": 1,
-        "count": 6,
-        "accuracy": 0.6666666666666666,
-        "precision": 0.6666666666666666,
-        "recall": 0.6666666666666666,
-        "f1": 0.6666666666666666,
-        "false_positive_rate": 0.3333333333333333
+        "tp": 3,
+        "fp": 2,
+        "tn": 3,
+        "fn": 2,
+        "count": 10,
+        "accuracy": 0.6,
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "false_positive_rate": 0.4
       },
       "AUTH-002": {
-        "tp": 2,
-        "fp": 1,
-        "tn": 2,
-        "fn": 1,
-        "count": 6,
-        "accuracy": 0.6666666666666666,
-        "precision": 0.6666666666666666,
-        "recall": 0.6666666666666666,
-        "f1": 0.6666666666666666,
-        "false_positive_rate": 0.3333333333333333
+        "tp": 3,
+        "fp": 2,
+        "tn": 3,
+        "fn": 2,
+        "count": 10,
+        "accuracy": 0.6,
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "false_positive_rate": 0.4
       },
       "NET-001": {
-        "tp": 2,
-        "fp": 1,
-        "tn": 2,
-        "fn": 1,
-        "count": 6,
-        "accuracy": 0.6666666666666666,
-        "precision": 0.6666666666666666,
-        "recall": 0.6666666666666666,
-        "f1": 0.6666666666666666,
-        "false_positive_rate": 0.3333333333333333
+        "tp": 3,
+        "fp": 2,
+        "tn": 3,
+        "fn": 2,
+        "count": 10,
+        "accuracy": 0.6,
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "false_positive_rate": 0.4
       },
       "AUTH-003": {
-        "tp": 2,
-        "fp": 1,
-        "tn": 2,
-        "fn": 1,
-        "count": 6,
-        "accuracy": 0.6666666666666666,
-        "precision": 0.6666666666666666,
-        "recall": 0.6666666666666666,
-        "f1": 0.6666666666666666,
-        "false_positive_rate": 0.3333333333333333
+        "tp": 3,
+        "fp": 2,
+        "tn": 3,
+        "fn": 2,
+        "count": 10,
+        "accuracy": 0.6,
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "false_positive_rate": 0.4
       },
       "AUTH-004": {
-        "tp": 2,
-        "fp": 1,
-        "tn": 2,
-        "fn": 1,
-        "count": 6,
-        "accuracy": 0.6666666666666666,
-        "precision": 0.6666666666666666,
-        "recall": 0.6666666666666666,
-        "f1": 0.6666666666666666,
-        "false_positive_rate": 0.3333333333333333
+        "tp": 3,
+        "fp": 2,
+        "tn": 3,
+        "fn": 2,
+        "count": 10,
+        "accuracy": 0.6,
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "false_positive_rate": 0.4
       },
       "NET-002": {
-        "tp": 2,
-        "fp": 1,
-        "tn": 2,
-        "fn": 1,
-        "count": 6,
-        "accuracy": 0.6666666666666666,
-        "precision": 0.6666666666666666,
-        "recall": 0.6666666666666666,
-        "f1": 0.6666666666666666,
-        "false_positive_rate": 0.3333333333333333
+        "tp": 3,
+        "fp": 2,
+        "tn": 3,
+        "fn": 2,
+        "count": 10,
+        "accuracy": 0.6,
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "false_positive_rate": 0.4
       }
     },
     "results": [
@@ -100,6 +100,8 @@
         "rules": [
           "AUTH-001"
         ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
         "outcome": "TP",
         "event_count": 5
       },
@@ -112,6 +114,8 @@
         "rules": [
           "AUTH-001"
         ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
         "outcome": "TP",
         "event_count": 7
       },
@@ -122,6 +126,8 @@
         "expected_suspicious": true,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "FN",
         "outcome": "FN",
         "event_count": 3
       },
@@ -134,6 +140,8 @@
         "rules": [
           "AUTH-001"
         ],
+        "focus_matched": true,
+        "focus_outcome": "FP",
         "outcome": "FP",
         "event_count": 5
       },
@@ -144,6 +152,8 @@
         "expected_suspicious": false,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
         "outcome": "TN",
         "event_count": 1
       },
@@ -154,6 +164,8 @@
         "expected_suspicious": false,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
         "outcome": "TN",
         "event_count": 5
       },
@@ -167,6 +179,8 @@
           "AUTH-001",
           "AUTH-002"
         ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
         "outcome": "TP",
         "event_count": 6
       },
@@ -180,6 +194,8 @@
           "AUTH-001",
           "AUTH-002"
         ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
         "outcome": "TP",
         "event_count": 8
       },
@@ -190,6 +206,8 @@
         "expected_suspicious": true,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "FN",
         "outcome": "FN",
         "event_count": 4
       },
@@ -203,6 +221,8 @@
           "AUTH-001",
           "AUTH-002"
         ],
+        "focus_matched": true,
+        "focus_outcome": "FP",
         "outcome": "FP",
         "event_count": 6
       },
@@ -213,6 +233,8 @@
         "expected_suspicious": false,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
         "outcome": "TN",
         "event_count": 2
       },
@@ -223,6 +245,8 @@
         "expected_suspicious": false,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
         "outcome": "TN",
         "event_count": 6
       },
@@ -235,6 +259,8 @@
         "rules": [
           "AUTH-003"
         ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
         "outcome": "TP",
         "event_count": 5
       },
@@ -247,6 +273,8 @@
         "rules": [
           "AUTH-003"
         ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
         "outcome": "TP",
         "event_count": 7
       },
@@ -257,6 +285,8 @@
         "expected_suspicious": true,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "FN",
         "outcome": "FN",
         "event_count": 3
       },
@@ -269,6 +299,8 @@
         "rules": [
           "AUTH-003"
         ],
+        "focus_matched": true,
+        "focus_outcome": "FP",
         "outcome": "FP",
         "event_count": 5
       },
@@ -279,6 +311,8 @@
         "expected_suspicious": false,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
         "outcome": "TN",
         "event_count": 1
       },
@@ -289,6 +323,8 @@
         "expected_suspicious": false,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
         "outcome": "TN",
         "event_count": 5
       },
@@ -301,6 +337,8 @@
         "rules": [
           "AUTH-004"
         ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
         "outcome": "TP",
         "event_count": 4
       },
@@ -313,6 +351,8 @@
         "rules": [
           "AUTH-004"
         ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
         "outcome": "TP",
         "event_count": 6
       },
@@ -323,6 +363,8 @@
         "expected_suspicious": true,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "FN",
         "outcome": "FN",
         "event_count": 2
       },
@@ -335,6 +377,8 @@
         "rules": [
           "AUTH-004"
         ],
+        "focus_matched": true,
+        "focus_outcome": "FP",
         "outcome": "FP",
         "event_count": 4
       },
@@ -345,6 +389,8 @@
         "expected_suspicious": false,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
         "outcome": "TN",
         "event_count": 1
       },
@@ -355,6 +401,8 @@
         "expected_suspicious": false,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
         "outcome": "TN",
         "event_count": 4
       },
@@ -367,6 +415,8 @@
         "rules": [
           "NET-001"
         ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
         "outcome": "TP",
         "event_count": 8
       },
@@ -379,6 +429,8 @@
         "rules": [
           "NET-001"
         ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
         "outcome": "TP",
         "event_count": 10
       },
@@ -389,6 +441,8 @@
         "expected_suspicious": true,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "FN",
         "outcome": "FN",
         "event_count": 6
       },
@@ -401,6 +455,8 @@
         "rules": [
           "NET-001"
         ],
+        "focus_matched": true,
+        "focus_outcome": "FP",
         "outcome": "FP",
         "event_count": 8
       },
@@ -411,6 +467,8 @@
         "expected_suspicious": false,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
         "outcome": "TN",
         "event_count": 1
       },
@@ -421,6 +479,8 @@
         "expected_suspicious": false,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
         "outcome": "TN",
         "event_count": 8
       },
@@ -433,6 +493,8 @@
         "rules": [
           "NET-002"
         ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
         "outcome": "TP",
         "event_count": 5
       },
@@ -445,6 +507,8 @@
         "rules": [
           "NET-002"
         ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
         "outcome": "TP",
         "event_count": 7
       },
@@ -455,6 +519,8 @@
         "expected_suspicious": true,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "FN",
         "outcome": "FN",
         "event_count": 3
       },
@@ -467,6 +533,8 @@
         "rules": [
           "NET-002"
         ],
+        "focus_matched": true,
+        "focus_outcome": "FP",
         "outcome": "FP",
         "event_count": 5
       },
@@ -477,6 +545,8 @@
         "expected_suspicious": false,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
         "outcome": "TN",
         "event_count": 1
       },
@@ -487,6 +557,324 @@
         "expected_suspicious": false,
         "alerted": false,
         "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
+        "outcome": "TN",
+        "event_count": 5
+      },
+      {
+        "id": "CHALLENGE-01",
+        "focus_rule": "AUTH-001",
+        "description": "Repeated credential guessing candidate (exact 60-second boundary)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "AUTH-001"
+        ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
+        "outcome": "TP",
+        "event_count": 5
+      },
+      {
+        "id": "CHALLENGE-02",
+        "focus_rule": "AUTH-001",
+        "description": "Repeated credential guessing candidate (just outside the configured window)",
+        "expected_suspicious": true,
+        "alerted": false,
+        "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "FN",
+        "outcome": "FN",
+        "event_count": 5
+      },
+      {
+        "id": "CHALLENGE-03",
+        "focus_rule": "AUTH-001",
+        "description": "Approved test account verification (boundary burst)",
+        "expected_suspicious": false,
+        "alerted": true,
+        "rules": [
+          "AUTH-001"
+        ],
+        "focus_matched": true,
+        "focus_outcome": "FP",
+        "outcome": "FP",
+        "event_count": 5
+      },
+      {
+        "id": "CHALLENGE-04",
+        "focus_rule": "AUTH-001",
+        "description": "Unrelated legitimate events interleaved across distinct correlation keys",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
+        "outcome": "TN",
+        "event_count": 5
+      },
+      {
+        "id": "CHALLENGE-05",
+        "focus_rule": "AUTH-002",
+        "description": "Simulated account misuse after failures (exact 60-second boundary)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "AUTH-001",
+          "AUTH-002"
+        ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
+        "outcome": "TP",
+        "event_count": 6
+      },
+      {
+        "id": "CHALLENGE-06",
+        "focus_rule": "AUTH-002",
+        "description": "Simulated account misuse after failures (just outside the configured window)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "AUTH-001"
+        ],
+        "focus_matched": false,
+        "focus_outcome": "FN",
+        "outcome": "TP",
+        "event_count": 6
+      },
+      {
+        "id": "CHALLENGE-07",
+        "focus_rule": "AUTH-002",
+        "description": "Owner mistypes password then signs in (boundary burst)",
+        "expected_suspicious": false,
+        "alerted": true,
+        "rules": [
+          "AUTH-001",
+          "AUTH-002"
+        ],
+        "focus_matched": true,
+        "focus_outcome": "FP",
+        "outcome": "FP",
+        "event_count": 6
+      },
+      {
+        "id": "CHALLENGE-08",
+        "focus_rule": "AUTH-002",
+        "description": "Unrelated legitimate events interleaved across distinct correlation keys",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
+        "outcome": "TN",
+        "event_count": 6
+      },
+      {
+        "id": "CHALLENGE-09",
+        "focus_rule": "AUTH-003",
+        "description": "Simulated broad credential guesses across aliases (exact 60-second boundary)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "AUTH-003"
+        ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
+        "outcome": "TP",
+        "event_count": 5
+      },
+      {
+        "id": "CHALLENGE-10",
+        "focus_rule": "AUTH-003",
+        "description": "Simulated broad credential guesses across aliases (just outside the configured window)",
+        "expected_suspicious": true,
+        "alerted": false,
+        "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "FN",
+        "outcome": "FN",
+        "event_count": 5
+      },
+      {
+        "id": "CHALLENGE-11",
+        "focus_rule": "AUTH-003",
+        "description": "Shared client misconfiguration (boundary burst)",
+        "expected_suspicious": false,
+        "alerted": true,
+        "rules": [
+          "AUTH-003"
+        ],
+        "focus_matched": true,
+        "focus_outcome": "FP",
+        "outcome": "FP",
+        "event_count": 5
+      },
+      {
+        "id": "CHALLENGE-12",
+        "focus_rule": "AUTH-003",
+        "description": "Unrelated legitimate events interleaved across distinct correlation keys",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
+        "outcome": "TN",
+        "event_count": 5
+      },
+      {
+        "id": "CHALLENGE-13",
+        "focus_rule": "AUTH-004",
+        "description": "Simulated distributed guesses against one alias (exact 60-second boundary)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "AUTH-004"
+        ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
+        "outcome": "TP",
+        "event_count": 4
+      },
+      {
+        "id": "CHALLENGE-14",
+        "focus_rule": "AUTH-004",
+        "description": "Simulated distributed guesses against one alias (just outside the configured window)",
+        "expected_suspicious": true,
+        "alerted": false,
+        "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "FN",
+        "outcome": "FN",
+        "event_count": 4
+      },
+      {
+        "id": "CHALLENGE-15",
+        "focus_rule": "AUTH-004",
+        "description": "Approved distributed identity test (boundary burst)",
+        "expected_suspicious": false,
+        "alerted": true,
+        "rules": [
+          "AUTH-004"
+        ],
+        "focus_matched": true,
+        "focus_outcome": "FP",
+        "outcome": "FP",
+        "event_count": 4
+      },
+      {
+        "id": "CHALLENGE-16",
+        "focus_rule": "AUTH-004",
+        "description": "Unrelated legitimate events interleaved across distinct correlation keys",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
+        "outcome": "TN",
+        "event_count": 4
+      },
+      {
+        "id": "CHALLENGE-17",
+        "focus_rule": "NET-001",
+        "description": "Simulated service enumeration on one host (exact 60-second boundary)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "NET-001"
+        ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
+        "outcome": "TP",
+        "event_count": 8
+      },
+      {
+        "id": "CHALLENGE-18",
+        "focus_rule": "NET-001",
+        "description": "Simulated service enumeration on one host (just outside the configured window)",
+        "expected_suspicious": true,
+        "alerted": false,
+        "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "FN",
+        "outcome": "FN",
+        "event_count": 8
+      },
+      {
+        "id": "CHALLENGE-19",
+        "focus_rule": "NET-001",
+        "description": "Approved inventory scan (boundary burst)",
+        "expected_suspicious": false,
+        "alerted": true,
+        "rules": [
+          "NET-001"
+        ],
+        "focus_matched": true,
+        "focus_outcome": "FP",
+        "outcome": "FP",
+        "event_count": 8
+      },
+      {
+        "id": "CHALLENGE-20",
+        "focus_rule": "NET-001",
+        "description": "Unrelated legitimate events interleaved across distinct correlation keys",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
+        "outcome": "TN",
+        "event_count": 8
+      },
+      {
+        "id": "CHALLENGE-21",
+        "focus_rule": "NET-002",
+        "description": "Simulated multi-host service discovery (exact 60-second boundary)",
+        "expected_suspicious": true,
+        "alerted": true,
+        "rules": [
+          "NET-002"
+        ],
+        "focus_matched": true,
+        "focus_outcome": "TP",
+        "outcome": "TP",
+        "event_count": 5
+      },
+      {
+        "id": "CHALLENGE-22",
+        "focus_rule": "NET-002",
+        "description": "Simulated multi-host service discovery (just outside the configured window)",
+        "expected_suspicious": true,
+        "alerted": false,
+        "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "FN",
+        "outcome": "FN",
+        "event_count": 5
+      },
+      {
+        "id": "CHALLENGE-23",
+        "focus_rule": "NET-002",
+        "description": "Approved service availability check (boundary burst)",
+        "expected_suspicious": false,
+        "alerted": true,
+        "rules": [
+          "NET-002"
+        ],
+        "focus_matched": true,
+        "focus_outcome": "FP",
+        "outcome": "FP",
+        "event_count": 5
+      },
+      {
+        "id": "CHALLENGE-24",
+        "focus_rule": "NET-002",
+        "description": "Unrelated legitimate events interleaved across distinct correlation keys",
+        "expected_suspicious": false,
+        "alerted": false,
+        "rules": [],
+        "focus_matched": false,
+        "focus_outcome": "TN",
         "outcome": "TN",
         "event_count": 5
       }
@@ -956,7 +1344,335 @@
       }
     ],
     "CASE-35": [],
-    "CASE-36": []
+    "CASE-36": [],
+    "CHALLENGE-01": [
+      {
+        "rule": "AUTH-001",
+        "severity": "High",
+        "timestamp": "2026-01-03T12:01:00+00:00",
+        "source": "198.51.100.20",
+        "target": "user@demo",
+        "evidence": [
+          "CHALLENGE-01-001",
+          "CHALLENGE-01-002",
+          "CHALLENGE-01-003",
+          "CHALLENGE-01-004",
+          "CHALLENGE-01-005"
+        ],
+        "attack": {
+          "id": "T1110.001",
+          "name": "Password Guessing",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        }
+      }
+    ],
+    "CHALLENGE-02": [],
+    "CHALLENGE-03": [
+      {
+        "rule": "AUTH-001",
+        "severity": "High",
+        "timestamp": "2026-01-03T12:01:00+00:00",
+        "source": "198.51.100.20",
+        "target": "user@demo",
+        "evidence": [
+          "CHALLENGE-03-001",
+          "CHALLENGE-03-002",
+          "CHALLENGE-03-003",
+          "CHALLENGE-03-004",
+          "CHALLENGE-03-005"
+        ],
+        "attack": {
+          "id": "T1110.001",
+          "name": "Password Guessing",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        }
+      }
+    ],
+    "CHALLENGE-04": [],
+    "CHALLENGE-05": [
+      {
+        "rule": "AUTH-001",
+        "severity": "High",
+        "timestamp": "2026-01-03T12:00:48+00:00",
+        "source": "198.51.100.20",
+        "target": "user@demo",
+        "evidence": [
+          "CHALLENGE-05-001",
+          "CHALLENGE-05-002",
+          "CHALLENGE-05-003",
+          "CHALLENGE-05-004",
+          "CHALLENGE-05-005"
+        ],
+        "attack": {
+          "id": "T1110.001",
+          "name": "Password Guessing",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        }
+      },
+      {
+        "rule": "AUTH-002",
+        "severity": "High",
+        "timestamp": "2026-01-03T12:01:00+00:00",
+        "source": "198.51.100.20",
+        "target": "user@demo",
+        "evidence": [
+          "CHALLENGE-05-001",
+          "CHALLENGE-05-002",
+          "CHALLENGE-05-003",
+          "CHALLENGE-05-004",
+          "CHALLENGE-05-005",
+          "CHALLENGE-05-006"
+        ],
+        "attack": {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "url": "https://attack.mitre.org/techniques/T1078/"
+        }
+      }
+    ],
+    "CHALLENGE-06": [
+      {
+        "rule": "AUTH-001",
+        "severity": "High",
+        "timestamp": "2026-01-03T12:00:48+00:00",
+        "source": "198.51.100.20",
+        "target": "user@demo",
+        "evidence": [
+          "CHALLENGE-06-001",
+          "CHALLENGE-06-002",
+          "CHALLENGE-06-003",
+          "CHALLENGE-06-004",
+          "CHALLENGE-06-005"
+        ],
+        "attack": {
+          "id": "T1110.001",
+          "name": "Password Guessing",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        }
+      }
+    ],
+    "CHALLENGE-07": [
+      {
+        "rule": "AUTH-001",
+        "severity": "High",
+        "timestamp": "2026-01-03T12:00:48+00:00",
+        "source": "198.51.100.20",
+        "target": "user@demo",
+        "evidence": [
+          "CHALLENGE-07-001",
+          "CHALLENGE-07-002",
+          "CHALLENGE-07-003",
+          "CHALLENGE-07-004",
+          "CHALLENGE-07-005"
+        ],
+        "attack": {
+          "id": "T1110.001",
+          "name": "Password Guessing",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        }
+      },
+      {
+        "rule": "AUTH-002",
+        "severity": "High",
+        "timestamp": "2026-01-03T12:01:00+00:00",
+        "source": "198.51.100.20",
+        "target": "user@demo",
+        "evidence": [
+          "CHALLENGE-07-001",
+          "CHALLENGE-07-002",
+          "CHALLENGE-07-003",
+          "CHALLENGE-07-004",
+          "CHALLENGE-07-005",
+          "CHALLENGE-07-006"
+        ],
+        "attack": {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "url": "https://attack.mitre.org/techniques/T1078/"
+        }
+      }
+    ],
+    "CHALLENGE-08": [],
+    "CHALLENGE-09": [
+      {
+        "rule": "AUTH-003",
+        "severity": "High",
+        "timestamp": "2026-01-03T12:01:00+00:00",
+        "source": "198.51.100.20",
+        "target": "user4@demo",
+        "evidence": [
+          "CHALLENGE-09-001",
+          "CHALLENGE-09-002",
+          "CHALLENGE-09-003",
+          "CHALLENGE-09-004",
+          "CHALLENGE-09-005"
+        ],
+        "attack": {
+          "id": "T1110.003",
+          "name": "Password Spraying",
+          "url": "https://attack.mitre.org/techniques/T1110/003/"
+        }
+      }
+    ],
+    "CHALLENGE-10": [],
+    "CHALLENGE-11": [
+      {
+        "rule": "AUTH-003",
+        "severity": "High",
+        "timestamp": "2026-01-03T12:01:00+00:00",
+        "source": "198.51.100.20",
+        "target": "user4@demo",
+        "evidence": [
+          "CHALLENGE-11-001",
+          "CHALLENGE-11-002",
+          "CHALLENGE-11-003",
+          "CHALLENGE-11-004",
+          "CHALLENGE-11-005"
+        ],
+        "attack": {
+          "id": "T1110.003",
+          "name": "Password Spraying",
+          "url": "https://attack.mitre.org/techniques/T1110/003/"
+        }
+      }
+    ],
+    "CHALLENGE-12": [],
+    "CHALLENGE-13": [
+      {
+        "rule": "AUTH-004",
+        "severity": "High",
+        "timestamp": "2026-01-03T12:01:00+00:00",
+        "source": "198.51.100.23",
+        "target": "user@demo",
+        "evidence": [
+          "CHALLENGE-13-001",
+          "CHALLENGE-13-002",
+          "CHALLENGE-13-003",
+          "CHALLENGE-13-004"
+        ],
+        "attack": {
+          "id": "T1110",
+          "name": "Brute Force",
+          "url": "https://attack.mitre.org/techniques/T1110/"
+        }
+      }
+    ],
+    "CHALLENGE-14": [],
+    "CHALLENGE-15": [
+      {
+        "rule": "AUTH-004",
+        "severity": "High",
+        "timestamp": "2026-01-03T12:01:00+00:00",
+        "source": "198.51.100.23",
+        "target": "user@demo",
+        "evidence": [
+          "CHALLENGE-15-001",
+          "CHALLENGE-15-002",
+          "CHALLENGE-15-003",
+          "CHALLENGE-15-004"
+        ],
+        "attack": {
+          "id": "T1110",
+          "name": "Brute Force",
+          "url": "https://attack.mitre.org/techniques/T1110/"
+        }
+      }
+    ],
+    "CHALLENGE-16": [],
+    "CHALLENGE-17": [
+      {
+        "rule": "NET-001",
+        "severity": "Medium",
+        "timestamp": "2026-01-03T12:01:00+00:00",
+        "source": "198.51.100.20",
+        "target": "192.0.2.30",
+        "evidence": [
+          "CHALLENGE-17-001",
+          "CHALLENGE-17-002",
+          "CHALLENGE-17-003",
+          "CHALLENGE-17-004",
+          "CHALLENGE-17-005",
+          "CHALLENGE-17-006",
+          "CHALLENGE-17-007",
+          "CHALLENGE-17-008"
+        ],
+        "attack": {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      }
+    ],
+    "CHALLENGE-18": [],
+    "CHALLENGE-19": [
+      {
+        "rule": "NET-001",
+        "severity": "Medium",
+        "timestamp": "2026-01-03T12:01:00+00:00",
+        "source": "198.51.100.20",
+        "target": "192.0.2.30",
+        "evidence": [
+          "CHALLENGE-19-001",
+          "CHALLENGE-19-002",
+          "CHALLENGE-19-003",
+          "CHALLENGE-19-004",
+          "CHALLENGE-19-005",
+          "CHALLENGE-19-006",
+          "CHALLENGE-19-007",
+          "CHALLENGE-19-008"
+        ],
+        "attack": {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      }
+    ],
+    "CHALLENGE-20": [],
+    "CHALLENGE-21": [
+      {
+        "rule": "NET-002",
+        "severity": "Medium",
+        "timestamp": "2026-01-03T12:01:00+00:00",
+        "source": "198.51.100.20",
+        "target": "192.0.2.34",
+        "evidence": [
+          "CHALLENGE-21-001",
+          "CHALLENGE-21-002",
+          "CHALLENGE-21-003",
+          "CHALLENGE-21-004",
+          "CHALLENGE-21-005"
+        ],
+        "attack": {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      }
+    ],
+    "CHALLENGE-22": [],
+    "CHALLENGE-23": [
+      {
+        "rule": "NET-002",
+        "severity": "Medium",
+        "timestamp": "2026-01-03T12:01:00+00:00",
+        "source": "198.51.100.20",
+        "target": "192.0.2.34",
+        "evidence": [
+          "CHALLENGE-23-001",
+          "CHALLENGE-23-002",
+          "CHALLENGE-23-003",
+          "CHALLENGE-23-004",
+          "CHALLENGE-23-005"
+        ],
+        "attack": {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      }
+    ],
+    "CHALLENGE-24": []
   },
   "extended": [
     {
