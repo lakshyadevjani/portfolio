@@ -7,7 +7,7 @@ import { siteConfig } from '../data/site';
 
 const fallbackRepos = [
   { name: 'ai-driven-siem-', html_url: 'https://github.com/lakshyadevjani/ai-driven-siem-', language: 'Python' },
-  { name: 'Jessy-Personal-Assistant', html_url: 'https://github.com/lakshyadevjani/Jessy-Personal-Assistant', language: 'JavaScript' },
+  { name: 'JESSY-Assistant-Lab', html_url: 'https://github.com/lakshyadevjani/JESSY-Assistant-Lab', language: 'JavaScript' },
   { name: 'rsa-encryption-project', html_url: 'https://github.com/lakshyadevjani/rsa-encryption-project', language: 'JavaScript' },
   { name: 'digital-twin-water-pipeline-monitoring', html_url: 'https://github.com/lakshyadevjani/digital-twin-water-pipeline-monitoring', language: 'HTML' },
   { name: 'iot-stress-anxiety-checker', html_url: 'https://github.com/lakshyadevjani/iot-stress-anxiety-checker', language: 'HTML' },
