@@ -67,10 +67,10 @@ export const projects = [
     category: 'Cyber + AI',
     date: 'Dec 2026',
     image: '/images/projects/fraud-review.png',
-    link: null,
+    link: 'https://github.com/lakshyadevjani/Financial-Fraud-Detection-Lab',
     tech: ['PHP', 'MySQL', 'Python', 'scikit-learn', 'Logistic Regression', 'GitHub Actions'],
     desc: 'A fraud-analysis extension to an academic banking ledger. Trains an offline logistic-regression model on fictional transactions, tunes review thresholds on separate validation accounts and evaluates 6,759 held-out synthetic events. The read-only investigation console ranks candidates, shows prior transaction evidence, and supports session-based analyst triage without modifying simulated transfers. Automated model reproduction, PHP score parity and MySQL transfer integration checks passed.',
-    sourceNote: 'Synthetic academic benchmark: 70.4% recall and 8.9% precision at the recall-first threshold. False positives are substantial; not a real banking or payment decision model. Source repository is temporarily private; the screenshot contains only fictional data.',
+    sourceNote: 'Synthetic academic benchmark: 70.4% recall and 8.9% precision at the recall-first threshold. False positives are substantial; not a real banking or payment decision model. The clean public source contains only sanitized code and fictional examples; legacy history is retained privately. The screenshot contains only fictional data.',
   },
   {
     id: 'digital-twin-water-pipeline',
