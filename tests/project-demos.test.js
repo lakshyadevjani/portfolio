@@ -32,6 +32,8 @@ test('fraud browser feature and score parity against PHP/Python fixture',()=>{
 test('SIEM fixture yields all three evidence-linked temporal rules',()=>{
  const source=data('siem-events'),alerts=siemDetect(source);
  assert.equal(alerts.length,3);assert.deepEqual(alerts.map(a=>a.rule),['AUTH-001','AUTH-002','NET-001']);assert.equal(siemDetect(source.slice(0,4)).length,0);
+ assert.deepEqual(alerts.map(a=>a.attack.id),['T1110.001','T1078','T1046']);
+ assert.ok(alerts.every(a=>a.timestamp&&a.attack.url.startsWith('https://attack.mitre.org/techniques/')));
  for(const a of alerts)assert.ok(a.evidence.every(id=>source.some(e=>e.id===id)));
 });
 test('threat matcher distinguishes benign log and escalates repeated failures',()=>{

@@ -28,7 +28,7 @@ export const projects = [
     image: '/images/projects/siem-lab.png',
     link: 'https://github.com/lakshyadevjani/ai-driven-siem-',
     tech: ['Python', 'Flask', 'Scapy', 'SQLite', 'Gunicorn', 'Groq / Ollama (optional)', 'Docker', 'GitHub Actions', 'Jenkins'],
-    desc: 'A local-first SOC investigation lab with 19 fictional events, three deterministic correlation rules, evidence-linked alerts, analyst notes and persistent incident status. Optional live host metrics and authorized IPv4 metadata capture via Scapy remain separate from the synthetic demo. Hardened Flask authentication, CSRF protection, SQLite, and an opt-in Groq/Ollama chat assistant; 14 automated tests plus real HTTP and responsive browser checks passed.',
+    desc: 'A local-first SOC investigation lab with 19 fictional events, three deterministic correlation rules, MITRE ATT&CK hypothesis mapping, severity/status search, evidence and related-event timelines, analyst review history, false-positive disposition and JSON incident reports. Optional live host metrics and authorized IPv4 metadata capture via Scapy remain separate from the synthetic demo. Hardened Flask authentication, CSRF protection, SQLite, and an opt-in Groq/Ollama chat assistant; Automated API and detection tests cover investigation workflows.',
     sourceNote: 'Screenshot shows the tested local synthetic investigation console. The repository includes a reproducible demo and Docker/CI configuration. This academic prototype does not claim continuous live detection, trained-model classification or production readiness.',
   },
   {

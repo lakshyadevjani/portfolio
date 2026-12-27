@@ -11,12 +11,17 @@ export function fraudAnalyze(rows,model){
   return result;
  });
 }
+export const siemAttack = Object.freeze({
+ 'AUTH-001': {id:'T1110.001',name:'Password Guessing',url:'https://attack.mitre.org/techniques/T1110/001/'},
+ 'AUTH-002': {id:'T1078',name:'Valid Accounts',url:'https://attack.mitre.org/techniques/T1078/'},
+ 'NET-001': {id:'T1046',name:'Network Service Discovery',url:'https://attack.mitre.org/techniques/T1046/'}
+});
 export function siemDetect(events){
  const failures=new Map(),connections=new Map(),alerted=new Set(),results=[];
  const sorted=[...events].sort((a,b)=>Date.parse(a.timestamp)-Date.parse(b.timestamp)||a.id.localeCompare(b.id));
  const add=(rule,severity,title,key,event,evidence,recommendation)=>{
   if(alerted.has(rule+key))return;alerted.add(rule+key);
-  results.push({id:rule+':'+event.id,rule,severity,title,source:event.src,target:event.target,evidence:evidence.map(e=>e.id),recommendation});
+  results.push({id:rule+':'+event.id,rule,severity,title,source:event.src,target:event.target,evidence:evidence.map(e=>e.id),recommendation,timestamp:event.timestamp,attack:siemAttack[rule]});
  };
  for(const e of sorted){
   const now=Date.parse(e.timestamp),key=JSON.stringify([e.src,e.target]);
