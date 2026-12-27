@@ -11,7 +11,7 @@ import {generateRsaKeyPair,encryptDirect,decryptDirect,encryptHybrid,decryptHybr
 const data=name=>JSON.parse(readFileSync(new URL('../src/labs/data/'+name+'.json',import.meta.url),'utf8'));
 test('project demos are explicit, unique, and never fall back to SIEM',()=>{
  const local=Object.entries(projectDemos).filter(([,v])=>v.href.startsWith('/demo/'));
- assert.equal(local.length,1);assert.equal(new Set(local.map(([,v])=>v.href)).size,1);
+ assert.equal(local.length,0);assert.equal(new Set(Object.values(projectDemos).map(v=>v.href)).size,Object.keys(projectDemos).length);
  for(const [id,v] of local){assert.equal(v.href,'/demo/'+id);assert.ok(projects.find(p=>p.id===id));}
  assert.equal(getProjectDemo('vulnscan-dependency-scanner'),null);
  assert.equal(getProjectDemo('constructor'),null);
@@ -32,6 +32,8 @@ test('project demos are explicit, unique, and never fall back to SIEM',()=>{
  assert.equal(getProjectDemo('human-in-the-loop-ai-supervisor').external,true);
  assert.equal(getProjectDemo('calmsense-iot-stress-checker').href,projects.find(p=>p.id==='calmsense-iot-stress-checker').demoLink);
  assert.equal(getProjectDemo('calmsense-iot-stress-checker').external,true);
+ assert.equal(getProjectDemo('digital-twin-water-pipeline').href,projects.find(p=>p.id==='digital-twin-water-pipeline').demoLink);
+ assert.equal(getProjectDemo('digital-twin-water-pipeline').external,true);
  assert.equal(getProjectDemo('lakshyaos-portfolio').href,'/workspace');
 });
 test('real Web Crypto classic and hybrid round trips',async()=>{

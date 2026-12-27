@@ -87,9 +87,10 @@ export const projects = [
     date: 'Dec 2026',
     image: '/images/projects/wheat-twin-review.png',
     link: 'https://github.com/lakshyadevjani/digital-twin-water-pipeline-monitoring',
-    tech: ['Python', 'Firebase Firestore', 'IoT Sensor Simulation', 'Rule-Based Scoring', 'JavaScript'],
-    desc: 'A wheat-farming digital twin that processes simulated soil moisture, pH, nutrients, air temperature, humidity and solar radiation into a weighted field-condition score and stress flags. The current repository also contains a crop-phase model, generated sensor readings and optional weather/Firestore integration. The portfolio demo uses the source field-scoring and stress-flag rules with adjustable synthetic readings.',
-    sourceNote: 'The repository name still refers to water pipelines, but its current source is a wheat-field model. This browser demo uses fictional inputs only, without live weather, Firebase, physical sensors or crop-phase prediction. The score is an educational heuristic, not validated agricultural guidance.',
+    demoLink: 'https://lakshya-wheat-twin.onrender.com/',
+    tech: ['Python', 'Flask', 'Gunicorn', 'Firebase Firestore', 'IoT Sensor Simulation', 'Rule-Based Scoring', 'JavaScript', 'GitHub Actions'],
+    desc: 'A wheat-farming digital twin that processes simulated soil moisture, pH, nutrients, air temperature, humidity and solar radiation into a weighted field-condition score and stress flags. The standalone Flask application runs the original Python field scoring and four-phase Growing Degree Days model on three fictional zones and five preset scenarios. The source dashboard loads real zone values into interactive what-if sliders, verifies the results using a stateless Python API and illustrates crop-height and phase progression. The optional local Firestore sensor simulation and Open-Meteo integration are retained. All 13 original model cases and 12 hosted regression tests passed.',
+    sourceNote: 'The legacy repository name refers to water pipelines, but the source models wheat farming. Public mode uses fictional inputs, no live weather, Firebase, physical sensors or stored submissions. pH triggers flags but is not a separate weighted scoring term. The crop-phase and height illustrations are simplified educational models, not validated agricultural guidance. Local cloud integration requires separate credentials and end-to-end testing. Free hosting may take time to wake up.',
   },
   {
     id: 'calmsense-iot-stress-checker',
